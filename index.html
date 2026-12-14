@@ -1,0 +1,3820 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thái ♥ Nhung</title>
+    <!-- The pen cannot write without these outlines, so they go ahead of the large pictures. -->
+    <link rel="preload" href="assets/script-glyphs.js" as="script" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        overflow: visible;
+        background: #1e211d;
+        color: #f9f5eb;
+        font-family: "DM Sans", Arial, sans-serif;
+      }
+
+      .opening {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        background: #1e211d;
+      }
+
+      .opening::before,
+      .opening::after {
+        content: "";
+        position: absolute;
+        width: 62vw;
+        height: 62vw;
+        border-radius: 50%;
+        filter: blur(10px);
+        opacity: 0.34;
+        pointer-events: none;
+      }
+
+      .opening::before {
+        top: -18vw;
+        left: -24vw;
+        background: radial-gradient(circle, #a6573f 0%, transparent 66%);
+        animation: orb 9s ease-in-out infinite;
+      }
+
+      .opening::after {
+        right: -29vw;
+        bottom: -28vw;
+        background: radial-gradient(circle, #848b69 0%, transparent 66%);
+        animation: orb 9s -4s ease-in-out infinite;
+      }
+
+      @keyframes orb {
+        50% {
+          transform: translate(8vw, 7vw) scale(1.15);
+        }
+      }
+
+      #dust {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.65;
+        pointer-events: none;
+      }
+
+      .opening-content {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .invite-copy {
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        width: min(100% - 32px, 720px);
+        transform: translateX(-50%);
+      }
+
+      .envelope-positioner {
+        position: absolute;
+        top: 60%;
+        left: 50%;
+        pointer-events: auto;
+        transform: translate(-50%, -50%);
+      }
+
+      .opening-content p {
+        margin: 0 0 19px;
+        color: rgba(249, 245, 235, 0.72);
+        font:
+          500 11px "DM Sans",
+          sans-serif;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      .opening-content .guest-outer {
+        position: absolute;
+        top: calc(100% + 30px);
+        left: 50%;
+        width: max-content;
+        max-width: min(86vw, 520px);
+        margin: 0;
+        color: rgba(249, 245, 235, 0.9);
+        text-align: center;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .guest-outer span { display: block; }
+
+      .guest-lead {
+        color: rgba(249, 245, 235, 0.68);
+        font: italic 400 clamp(18px, 4.6vw, 22px)/1.3 "Dancing Script", Georgia, serif;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      /* Handwritten name: SVG glyphs revealed by ink growing along each outline while a pen follows the tip. */
+      .is-pending { visibility: hidden; }
+
+      .handwriting {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+        overflow: visible;
+      }
+
+      .guest-outer .handwriting { filter: drop-shadow(0 0 5px rgba(255, 226, 190, 0.45)); }
+
+      .guest-pen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 120;
+        width: 72px;
+        height: 72px;
+        margin: -68px 0 0 -4px;
+        transform-origin: 4px 68px;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .guest-lead-fade { opacity: 0; transition: opacity 0.8s ease; }
+      .guest-lead-fade.is-visible { opacity: 1; }
+
+      .guest-name {
+        margin-top: 2px;
+        font: 500 clamp(28px, 6.5vw, 36px)/1.15 "Dancing Script", Georgia, serif;
+      }
+
+      .opening-content h1 {
+        margin: 0;
+        font:
+          400 clamp(50px, 6vw, 92px)/1.02 "Dancing Script",
+          Georgia,
+          serif;
+        letter-spacing: 0;
+      }
+
+      .opening-content h1 em {
+        font-style: italic;
+      }
+
+      .enter-button {
+        position: relative;
+        display: grid;
+        width: 158px;
+        height: 158px;
+        margin: 0;
+        padding: 0;
+        place-items: center;
+        border: 1px solid rgba(250, 242, 226, 0.9);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(240, 193, 145, 0.23) 0 4%,
+          rgba(221, 143, 104, 0.11) 5% 23%,
+          rgba(255, 255, 255, 0.025) 44%,
+          transparent 67%
+        );
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        touch-action: manipulation;
+        user-select: none;
+        box-shadow:
+          0 0 0 11px rgba(255, 255, 255, 0.035),
+          0 0 38px rgba(221, 143, 104, 0.15);
+        animation: buttonInvitation 2.8s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+      }
+
+      .enter-button:focus {
+        outline: none;
+      }
+
+      .enter-button:focus-visible {
+        outline: 2px solid rgba(250, 242, 226, 0.95);
+        outline-offset: 6px;
+      }
+
+      .enter-button::before,
+      .enter-button::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .enter-button::before {
+        inset: 13px;
+        border: 1px solid rgba(250, 242, 226, 0.25);
+        animation: innerBreath 2.8s ease-in-out infinite;
+      }
+
+      .enter-button::after {
+        inset: -18px;
+        border: 1px solid rgba(245, 213, 177, 0.64);
+        opacity: 0;
+        animation: invitationWave 2.8s cubic-bezier(0.18, 0.7, 0.28, 1) infinite;
+      }
+
+      .enter-button:active {
+        transform: scale(0.96);
+      }
+
+      @keyframes buttonInvitation {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow:
+            0 0 0 11px rgba(255, 255, 255, 0.035),
+            0 0 20px rgba(221, 143, 104, 0.1);
+        }
+
+        42% {
+          transform: scale(1.035);
+          box-shadow:
+            0 0 0 16px rgba(255, 255, 255, 0.025),
+            0 0 46px rgba(226, 159, 120, 0.28);
+        }
+      }
+
+      @keyframes innerBreath {
+        0%,
+        100% {
+          transform: scale(0.88);
+          opacity: 0.28;
+        }
+
+        42% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+      }
+
+      @keyframes invitationWave {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+
+        22% {
+          opacity: 0.72;
+        }
+
+        72%,
+        100% {
+          transform: scale(1.23);
+          opacity: 0;
+        }
+      }
+
+      /* The dove that brings the envelope. Hidden unless the delivery animation is moving it. */
+      .opening.is-delivering .enter-button { cursor: default; }
+
+      .dove {
+        position: absolute;
+        bottom: calc(50% + 12px);
+        left: calc(50% - 48px);
+        z-index: 3;
+        width: 96px;
+        overflow: visible;
+        fill: #fffaf2;
+        opacity: 0;
+        pointer-events: none;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+      }
+
+      /* Browsers stay silent until the first tap, so the delivery waits for one. */
+      .gate {
+        position: absolute;
+        inset: 0;
+        z-index: 110;
+        display: flex;
+        padding: 0 24px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding-bottom: 24vh;
+        gap: 12px;
+        border: 0;
+        color: #f9f5eb;
+        background: transparent;
+        font: 600 13px/1 "DM Sans", sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .gate[hidden] { display: none; }
+
+      .gate-icon {
+        font-size: 56px;
+        animation: gate-bob 1.6s ease-in-out infinite;
+      }
+
+      .gate strong {
+        font: 500 34px/1.2 "Dancing Script", cursive;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      @keyframes gate-bob {
+        0%, 100% { transform: translateY(0) rotate(-5deg); }
+        50% { transform: translateY(-10px) rotate(5deg); }
+      }
+
+      .opening.is-gated .envelope-positioner { visibility: hidden; }
+
+      .dove-wing {
+        transform-origin: 48px 40px;
+        animation: dove-flap 0.42s ease-in-out infinite alternate;
+      }
+
+      @keyframes dove-flap {
+        from { transform: scaleY(1); }
+        to { transform: scaleY(-0.55); }
+      }
+
+      /* While the envelope is in the air it has no button ring around it. */
+      .opening.is-delivering .enter-button {
+        border-color: transparent;
+        background: transparent;
+        box-shadow: none;
+        animation: none;
+      }
+
+      .opening.is-delivering .enter-button::before,
+      .opening.is-delivering .enter-button::after,
+      .opening.is-delivering .heart {
+        display: none;
+      }
+
+      /* The card covers the whole screen, so everything behind it would be animated for nobody. */
+      .opening.is-covered .opening-content,
+      .opening.is-covered #dust,
+      .opening.is-covered::before,
+      .opening.is-covered::after {
+        display: none;
+      }
+
+      .opening-envelope {
+        position: relative;
+        width: 94px;
+        height: 61px;
+        isolation: isolate;
+        transform: scale(0.72);
+        transition: transform 0.25s;
+      }
+
+      .opening-envelope .back {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: 2px;
+        background: #d76c56;
+        box-shadow: 0 10px 17px rgba(0, 0, 0, 0.2);
+      }
+
+      .opening-envelope .letter {
+        position: absolute;
+        z-index: 2;
+        top: 5px;
+        left: 7px;
+        width: 80px;
+        height: 50px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #fff9ee;
+        box-shadow: 0 3px 9px rgba(0, 0, 0, 0.22);
+      }
+
+      .opening-envelope .letter::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 28%,
+          rgba(228, 172, 145, 0.3)
+        );
+      }
+
+      .letter i {
+        position: absolute;
+        right: 11px;
+        left: 11px;
+        z-index: 1;
+        height: 3px;
+        border-radius: 2px;
+        background: #d8cfc0;
+      }
+
+      .letter i:nth-child(1) {
+        top: 13px;
+        right: 46px;
+      }
+
+      .letter i:nth-child(2) {
+        top: 23px;
+      }
+
+      .letter i:nth-child(3) {
+        top: 32px;
+      }
+
+      .letter i:nth-child(4) {
+        top: 41px;
+      }
+
+      .opening-envelope .pocket {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: 4;
+        width: 0;
+        height: 0;
+        border-top: 31px solid transparent;
+        border-right: 47px solid #e77e67;
+        border-bottom: 31px solid #d96d57;
+        border-left: 47px solid #e77e67;
+        border-radius: 0 0 2px 2px;
+      }
+
+      .opening-envelope .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 5;
+        width: 0;
+        height: 0;
+        border-top: 33px solid #ed8068;
+        border-right: 47px solid transparent;
+        border-bottom: 28px solid transparent;
+        border-left: 47px solid transparent;
+        transform-origin: top;
+      }
+
+      /* Wax seal over the tip of the flap, drawn as two halves that split along one crack. */
+      .seal {
+        position: absolute;
+        top: 12px;
+        left: 28px;
+        z-index: 6;
+        width: 38px;
+        height: 38px;
+      }
+
+      .seal::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid #ffd9a8;
+        border-radius: 50%;
+        opacity: 0;
+      }
+
+      .opening.is-stamped:not(.is-unsealing) .seal::after { animation: seal-ring 0.8s 0.35s ease-out 2; }
+      .opening.is-unsealing .seal::after { animation: seal-ring 0.6s 0.45s ease-out; }
+
+      @keyframes seal-ring {
+        from { opacity: 1; transform: scale(1); }
+        to { opacity: 0; transform: scale(2.6); }
+      }
+
+      /* The hand stamp that presses the seal. It is only ever shown by its animation. */
+      .stamper {
+        position: absolute;
+        bottom: 30px;
+        left: 25px;
+        z-index: 11;
+        width: 44px;
+        height: 78px;
+        opacity: 0;
+        transform-origin: 50% 100%;
+        pointer-events: none;
+      }
+
+      .seal-half {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fbe3c8;
+        background: radial-gradient(circle at 36% 32%, #c8485a, #9c2438 70%);
+        box-shadow: inset 0 0 0 3px rgba(255, 214, 196, 0.28), inset 0 -2px 4px rgba(60, 0, 12, 0.45);
+        font: 600 11px/1 "DM Sans", sans-serif;
+        clip-path: polygon(0 0, 56% 0, 43% 30%, 58% 54%, 42% 78%, 52% 100%, 0 100%);
+      }
+
+      .seal-half:last-child {
+        clip-path: polygon(56% 0, 100% 0, 100% 100%, 52% 100%, 42% 78%, 58% 54%, 43% 30%);
+      }
+
+      .opening.is-delivering:not(.is-stamped) .seal { display: none; }
+      .opening.is-unsealing .seal-half:first-child { animation: seal-crack-left 0.7s 0.45s ease-in forwards; }
+      .opening.is-unsealing .seal-half:last-child { animation: seal-crack-right 0.7s 0.45s ease-in forwards; }
+
+      @keyframes seal-crack-left {
+        35% { opacity: 1; transform: translate(-4px, 0) rotate(-8deg); }
+        100% { opacity: 0; transform: translate(-22px, 26px) rotate(-55deg); }
+      }
+
+      @keyframes seal-crack-right {
+        35% { opacity: 1; transform: translate(4px, 0) rotate(8deg); }
+        100% { opacity: 0; transform: translate(22px, 30px) rotate(55deg); }
+      }
+
+      /* While the envelope is being opened it is the only thing on screen. */
+      .opening.is-unsealing .enter-button {
+        border-color: transparent;
+        background: transparent;
+        box-shadow: none;
+        animation: none;
+        cursor: default;
+      }
+
+      .opening.is-unsealing .enter-button::before,
+      .opening.is-unsealing .enter-button::after,
+      .opening.is-unsealing .heart {
+        display: none;
+      }
+
+      .opening.is-unsealing .invite-copy,
+      .opening.is-unsealing .guest-outer {
+        opacity: 0;
+        transition: opacity 0.5s 0.4s;
+      }
+
+      /* The letter grown to the whole screen, in the card's own colour, so it becomes the card. */
+      .open-paper {
+        position: fixed;
+        inset: 0;
+        z-index: 125;
+        background: linear-gradient(#fffaf8 55%, #fdf1ea);
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+
+      /* The same written lines as on the letter, so the swap is not noticed. */
+      .open-paper i {
+        position: absolute;
+        right: 13.75%;
+        left: 13.75%;
+        height: 6%;
+        background: #d8cfc0;
+      }
+
+      .open-paper i:nth-child(1) { top: 26%; right: 57.5%; }
+      .open-paper i:nth-child(2) { top: 46%; }
+      .open-paper i:nth-child(3) { top: 64%; }
+      .open-paper i:nth-child(4) { top: 82%; }
+
+      /* Soft blocks where the first page's text and photo will be. */
+      .open-skeleton {
+        position: absolute;
+        inset: 0;
+      }
+
+      .open-skeleton b {
+        position: absolute;
+        left: 50%;
+        translate: -50% 0;
+        border-radius: 10px;
+        background: linear-gradient(100deg, #f4e4e0 40%, #fdf4f1 50%, #f4e4e0 60%) 0 0 / 300% 100%;
+        animation: skeleton-shine 1.1s linear infinite;
+      }
+
+      .open-skeleton b:nth-child(1) { top: 11%; width: min(60%, 340px); height: 5%; }
+      .open-skeleton b:nth-child(2) { top: 18.5%; width: 76px; height: 10%; }
+      .open-skeleton b:nth-child(3) { top: 33%; width: min(64%, 360px); height: 5%; }
+      .open-skeleton b:nth-child(4) { top: 46%; width: min(46%, 260px); height: 36%; border-radius: 50% 50% 12px 12px; }
+
+      @keyframes skeleton-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+      /* Dust and petals thrown up where the envelope lands. */
+      .landing-bit {
+        position: fixed;
+        z-index: 105;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: 24px;
+        left: 40px;
+        z-index: 10;
+        width: 13px;
+        height: 13px;
+        border-radius: 2px;
+        background: #d94c57;
+        opacity: 0;
+        transform: rotate(-45deg);
+        animation: heartBurst 4.8s var(--burst-delay)
+          cubic-bezier(0.14, 0.72, 0.32, 1) infinite;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .heart::before {
+        top: -6px;
+        left: 0;
+      }
+
+      .heart::after {
+        top: 0;
+        left: 6px;
+      }
+
+      .heart-one {
+        --burst-x: -48px;
+        --burst-y: -60px;
+        --burst-delay: 0ms;
+      }
+
+      .heart-two {
+        scale: 0.72;
+        --burst-x: 48px;
+        --burst-y: -50px;
+        --burst-delay: 80ms;
+      }
+
+      .heart-three {
+        scale: 0.55;
+        --burst-x: 0px;
+        --burst-y: -82px;
+        --burst-delay: 145ms;
+      }
+
+      .heart-four {
+        scale: 0.43;
+        --burst-x: -64px;
+        --burst-y: 18px;
+        --burst-delay: 105ms;
+      }
+
+      .heart-five {
+        scale: 0.48;
+        --burst-x: 62px;
+        --burst-y: 20px;
+        --burst-delay: 35ms;
+      }
+
+      @keyframes heartBurst {
+        0%,
+        39%,
+        100% {
+          opacity: 0;
+          transform: translate(0, 0) rotate(-45deg) scale(0.35);
+        }
+
+        46%,
+        64% {
+          opacity: 1;
+        }
+
+        76% {
+          opacity: 0;
+          transform: translate(var(--burst-x), var(--burst-y)) rotate(-45deg)
+            scale(1);
+        }
+      }
+
+      .confetti {
+        position: absolute;
+        z-index: 4;
+        border-radius: 1px;
+        pointer-events: none;
+      }
+
+      .click-heart {
+        position: fixed;
+        top: var(--heart-origin-y);
+        left: var(--heart-origin-x);
+        z-index: 105;
+        width: var(--heart-size);
+        height: var(--heart-size);
+        border-radius: 3px;
+        background: var(--heart-color);
+        opacity: 0;
+        pointer-events: none;
+        animation: clickHeartBurst 1.8s var(--heart-delay)
+          cubic-bezier(0.12, 0.74, 0.24, 1) forwards;
+      }
+
+      .click-heart::before,
+      .click-heart::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .click-heart::before {
+        top: -50%;
+        left: 0;
+      }
+
+      .click-heart::after {
+        top: 0;
+        left: 50%;
+      }
+
+      @keyframes clickHeartBurst {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) rotate(-45deg) scale(0.2);
+        }
+
+        12%,
+        72% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate(
+              calc(-50% + var(--heart-x)),
+              calc(-50% + var(--heart-y))
+            )
+            rotate(calc(-45deg + var(--heart-spin))) scale(0.65);
+        }
+      }
+
+      .invitation-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 120;
+        display: flex;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        padding: 0;
+        flex-direction: column;
+        justify-content: center;
+        color: #6b4245;
+        text-align: center;
+        background: #fffaf8;
+        border-radius: 3px;
+        box-shadow: 0 28px 76px rgba(0, 0, 0, 0.38);
+        opacity: 0;
+        overflow: hidden;
+        pointer-events: none;
+        transform: translate(-50%, -44%) scale(0.62);
+        transition: opacity 0.32s ease 0.32s, transform 0.66s cubic-bezier(0.2, 0.8, 0.2, 1) 0.32s;
+      }
+
+      .card-floral {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        width: 100%;
+        height: 27%;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateX(-50%) translateY(12px);
+        transition: opacity 0.42s ease, transform 0.56s ease;
+      }
+
+      .card-floral-top { top: -12%; }
+
+      .floral-cluster {
+        position: absolute;
+        top: var(--cluster-top);
+        left: var(--cluster-left);
+        width: 44%;
+        height: 100%;
+        background: url("assets/floral-garland.webp") center / contain no-repeat;
+        transform-origin: 50% 15%;
+        opacity: 0.98;
+      }
+
+      .floral-cluster:nth-child(1) { --cluster-left: -8%; --cluster-top: -4%; }
+      .floral-cluster:nth-child(2) { --cluster-left: 28%; --cluster-top: 5%; }
+      .floral-cluster:nth-child(3) { --cluster-left: 64%; --cluster-top: -2%; }
+      .floral-cluster {
+        animation-duration: var(--cluster-duration, 6.5s);
+        animation-delay: var(--cluster-delay, 0s);
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+      }
+      .floral-cluster:nth-child(1) { animation-name: floral-cluster-drift-one; }
+      .floral-cluster:nth-child(2) { animation-name: floral-cluster-drift-two; }
+      .floral-cluster:nth-child(3) { animation-name: floral-cluster-drift-three; }
+
+      .card-grass {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        width: 100%;
+        height: 27%;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(12px);
+        transform-origin: 50% 100%;
+        transition: opacity 0.42s ease, transform 0.56s ease;
+        will-change: transform;
+        pointer-events: none;
+      }
+
+      .grass-strip {
+        position: absolute;
+        top: -7%;
+        right: -6%;
+        bottom: -2%;
+        left: -6%;
+        background: url("assets/watercolor-grass.webp") center bottom / auto 100% repeat-x;
+        transform-origin: 50% 100%;
+        opacity: 1;
+        will-change: transform, background-position;
+      }
+
+      .grass-strip:nth-child(1) { background-position: 12% bottom; }
+      .grass-strip:nth-child(2) { top: -3%; bottom: -5%; opacity: 0.62; background-position: 57% bottom; background-size: auto 92%; }
+      .grass-strip:nth-child(3) { top: -10%; bottom: 0; opacity: 0.48; background-position: 83% bottom; background-size: auto 108%; }
+      .grass-strip:nth-child(1) { animation: grass-wind-one 5.8s ease-in-out infinite; }
+      .grass-strip:nth-child(2) { animation: grass-wind-two 7.3s 0.45s ease-in-out infinite; }
+      .grass-strip:nth-child(3) { animation: grass-wind-three 6.4s 0.9s ease-in-out infinite; }
+
+      .card-panels {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .card-panel {
+        position: relative;
+        display: flex;
+        flex: 0 0 50%;
+        padding: 72px 56px;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 0.8, 0.22, 1);
+      }
+
+      /* The arrow starts over the right panel, so the left panel has to paint above it. */
+      .card-panel-left { z-index: 1; }
+      .card-panels .is-offscreen *,
+      .card-panels .is-offscreen *::before,
+      .card-panels .is-offscreen *::after { animation-play-state: paused !important; }
+
+      .panel-background,
+      .panel-background-slide {
+        position: absolute;
+        inset: 0;
+      }
+
+      .panel-background {
+        z-index: 0;
+        overflow: hidden;
+        background: #f8f1ec;
+        opacity: 0;
+        filter: blur(16px) saturate(0.78);
+        transform: translateY(54px) scale(1.1);
+        transition: opacity 1.05s ease, filter 1.18s ease, transform 1.48s cubic-bezier(0.12, 0.9, 0.2, 1);
+      }
+
+      .panel-background::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse at 50% 43%, transparent 38%, rgba(36, 23, 21, .19) 100%),
+          linear-gradient(115deg, rgba(130, 74, 57, .08), transparent 56%);
+      }
+
+      .panel-background-slide {
+        opacity: 0;
+        background-position: left bottom;
+        background-repeat: no-repeat;
+        background-size: auto 72%;
+        filter: contrast(1.04) saturate(.94) sepia(.04);
+        transform-origin: 50% 100%;
+        transform: translateX(75%) rotate(9deg) scale(.86);
+        transition: opacity .5s ease, transform .75s cubic-bezier(.5, -.35, .75, .6);
+        will-change: opacity, transform;
+      }
+
+      .panel-background-slide.from-left { transform: translateX(-75%) rotate(-9deg) scale(.86); }
+      .panel-background-slide.from-right { transform: translateX(75%) rotate(9deg) scale(.86); }
+
+      .panel-background-slide.is-active {
+        opacity: 1;
+        transform: translateX(0) rotate(0) scale(1);
+        /* The overshooting curve makes the incoming photo bounce into place. */
+        transition: opacity .4s ease .2s, transform 1.1s cubic-bezier(.3, 1.6, .5, 1) .2s;
+      }
+
+      .panel-content {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 380px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.48s ease, transform 0.62s cubic-bezier(0.16, 0.8, 0.22, 1);
+      }
+
+      .card-panel-left.card-panel .panel-content {
+        filter: blur(14px);
+        transform: translateY(40px) scale(0.94);
+        transition: opacity 0.82s ease, filter 0.9s ease, transform 1.12s cubic-bezier(0.12, 0.9, 0.2, 1);
+      }
+
+      .panel-label {
+        margin: 0;
+        color: #b95f61;
+        font: 400 clamp(64px, 8vw, 106px)/1 "Dancing Script", cursive;
+      }
+
+      .event-details {
+        max-width: 360px;
+        color: #765c59;
+      }
+
+      .event-details > :not(.event-map-link) {
+        opacity: 0;
+        filter: blur(7px);
+        transform: translateY(20px);
+        transition: opacity 0.58s ease, filter 0.68s ease, transform 0.8s cubic-bezier(0.16, 0.86, 0.22, 1);
+      }
+
+      .guest-inside {
+        margin: 0 0 14px;
+        color: #ad6263;
+        font: 500 clamp(18px, 4.8vw, 22px)/1.25 "Dancing Script", cursive;
+        overflow-wrap: anywhere;
+      }
+
+      .event-eyebrow {
+        margin: 0 0 18px;
+        color: #aa6766;
+        font: 600 10px/1 "DM Sans", sans-serif;
+        letter-spacing: 0.28em;
+      }
+
+      .event-ceremony-label {
+        margin: 8px 0 12px;
+        color: #9c706e;
+        font: 500 11px/1 "DM Sans", sans-serif;
+        letter-spacing: 0.2em;
+      }
+
+      .event-details h2 {
+        margin: 0;
+        color: #ad6263;
+        font: 500 clamp(52px, 5vw, 76px)/0.95 "Dancing Script", cursive;
+      }
+
+      .event-couple {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        margin-top: 31px;
+        color: #ad6263;
+      }
+
+      .event-couple-name {
+        font: 500 clamp(31px, 3.1vw, 46px)/0.92 "Dancing Script", cursive;
+      }
+
+      /* The box keeps the height of one text line, so swapping the text for the taller handwriting moves nothing. */
+      .couple-word {
+        position: relative;
+        display: block;
+        height: 0.92em;
+      }
+
+      .couple-word .handwriting {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        max-width: none;
+        transform: translate(-50%, -50%);
+      }
+
+      .event-couple-heart {
+        position: relative;
+        display: inline-grid;
+        width: clamp(34px, 3.5vw, 50px);
+        height: clamp(34px, 3.5vw, 50px);
+        place-items: center;
+        color: #bd5157;
+        transform: translateY(-1px) scaleX(1.08);
+      }
+
+      .event-couple-heart svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+      }
+
+      .event-heart-spark {
+        position: absolute;
+        z-index: -1;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--spark-color, #d95c67);
+        opacity: 0;
+        pointer-events: none;
+        transform: rotate(-45deg) scale(0);
+      }
+
+      .event-heart-spark::before,
+      .event-heart-spark::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .event-heart-spark::before { top: -50%; }
+      .event-heart-spark::after { left: 50%; }
+
+      @keyframes event-heart-pulse {
+        0%, 66%, 100% { transform: translateY(-1px) scaleX(1.08) scale(1); }
+        8% { transform: translateY(-4px) scaleX(1.08) scale(1.56); }
+        14% { transform: translateY(-5px) scaleX(1.08) scale(1.7); }
+        22% { transform: translateY(-1px) scaleX(1.08) scale(.92); }
+        31% { transform: translateY(-2px) scaleX(1.08) scale(1.12); }
+        40% { transform: translateY(-1px) scaleX(1.08) scale(1); }
+      }
+
+      @keyframes event-heart-spark {
+        0%, 10% { opacity: 0; transform: translate(0, 0) rotate(-45deg) scale(0); }
+        15% { opacity: 1; transform: translate(calc(var(--spark-x) * .12), calc(var(--spark-y) * .12)) rotate(-45deg) scale(1.45); }
+        34% { opacity: .95; transform: translate(var(--spark-x), var(--spark-y)) rotate(calc(-45deg + var(--spark-spin))) scale(.86); }
+        58% { opacity: .5; transform: translate(var(--spark-x), var(--spark-y)) rotate(calc(-45deg + var(--spark-spin))) scale(.58); }
+        74% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(calc(-45deg + var(--spark-spin))) scale(.25); }
+        100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(calc(-45deg + var(--spark-spin))) scale(.25); }
+      }
+
+      .opening.is-open .event-couple-heart {
+        animation: event-heart-pulse 3.4s 2.05s cubic-bezier(.32, .02, .22, 1) infinite;
+      }
+
+      .opening.is-open .event-heart-spark {
+        animation: event-heart-spark 3.4s 2.05s cubic-bezier(.12, .72, .22, 1) infinite;
+      }
+
+      .event-divider {
+        display: block;
+        width: 112px;
+        height: 1px;
+        margin: 28px auto 24px;
+        background: rgba(174, 104, 100, 0.55);
+      }
+
+      .event-time,
+      .event-date {
+        margin: 0;
+        color: #825f5d;
+        font: 500 13px/1.5 "DM Sans", sans-serif;
+        letter-spacing: 0.14em;
+      }
+
+      .event-date {
+        margin-top: 4px;
+        color: #aa6766;
+        font-size: 15px;
+        letter-spacing: 0.2em;
+      }
+
+      .event-venue-label {
+        margin: 24px 0 6px;
+        color: #aa6766;
+        font: 600 10px/1 "DM Sans", sans-serif;
+        letter-spacing: 0.2em;
+      }
+
+      .event-venue-detail {
+        margin: 0;
+        color: #765c59;
+        font: 400 14px/1.55 "DM Sans", sans-serif;
+      }
+
+      /* Above the panel content so the vehicles arrive on top of the map. */
+      /* The bouquet guests can toss and catch. It sits outside the pages so the grass does not cover it. */
+      .bouquet {
+        position: absolute;
+        bottom: max(4%, env(safe-area-inset-bottom));
+        left: 50%;
+        z-index: 6;
+        display: flex;
+        padding: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        border: 0;
+        color: #8d4c52;
+        background: none;
+        font: 600 13px/1 "DM Sans", sans-serif;
+        translate: -50% 0;
+        opacity: 0;
+        pointer-events: none;
+        cursor: pointer;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity 0.4s;
+      }
+
+      .bouquet svg {
+        width: 124px;
+        height: 156px;
+        filter: drop-shadow(0 0 12px #fff) drop-shadow(0 9px 12px rgba(150, 50, 70, 0.4));
+        animation: bouquet-nudge 2.4s ease-in-out infinite;
+      }
+
+      .bouquet span {
+        position: relative;
+        margin-top: -14px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(255, 250, 248, 0.94);
+        box-shadow: 0 3px 10px rgba(91, 57, 60, 0.18);
+      }
+
+      /* Appears with the vehicles, once the pen has finished, so the two never compete. */
+      .invitation-card:has(.routes.is-running) .bouquet {
+        opacity: 1;
+        pointer-events: auto;
+        animation: bouquet-fall 2.8s both;
+      }
+
+      @keyframes bouquet-fall {
+        0% { translate: -50% -100vh; rotate: -30deg; animation-timing-function: ease-in-out; }
+        26% { translate: calc(-50% + 55px) -68vh; rotate: 20deg; animation-timing-function: ease-in-out; }
+        50% { translate: calc(-50% - 48px) -38vh; rotate: -18deg; animation-timing-function: cubic-bezier(.45, 0, .8, .7); }
+        72% { translate: -50% 0; rotate: 9deg; animation-timing-function: ease-out; }
+        83% { translate: -50% -40px; rotate: -6deg; animation-timing-function: ease-in; }
+        92% { translate: -50% 0; rotate: 2deg; }
+        96% { translate: -50% -9px; }
+        100% { translate: -50% 0; rotate: 0deg; }
+      }
+
+      /* Only while its page is the one in view. */
+      .opening .invitation-card:has(.card-panel-right.is-offscreen) .bouquet {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .opening .invitation-card .bouquet.is-thrown { visibility: hidden; }
+
+      /* On a single page the text moves up to leave the bouquet room; short phones also get a smaller one. */
+      @media (max-width: 1279px) {
+        .card-panel-right .event-details { translate: 0 -32px; }
+      }
+
+      @media (max-width: 1279px) and (max-height: 780px) {
+        .bouquet svg { width: 94px; height: 118px; }
+        .card-panel-right .event-details { translate: 0 -62px; }
+      }
+
+      @keyframes bouquet-nudge {
+        0%, 60%, 100% { transform: translateY(0) rotate(0); }
+        70% { transform: translateY(-9px) rotate(-5deg); }
+        80% { transform: translateY(0) rotate(4deg); }
+        90% { transform: translateY(-4px) rotate(-2deg); }
+      }
+
+      .bouquet-flight {
+        position: absolute;
+        z-index: 130;
+        width: 124px;
+        height: 156px;
+        filter: drop-shadow(0 0 12px #fff) drop-shadow(0 9px 12px rgba(150, 50, 70, 0.4));
+        pointer-events: none;
+      }
+
+      .catch-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 129;
+        width: min(88%, 340px);
+        padding: 98px 18px 22px;
+        border: 2px solid #e4a9ab;
+        border-radius: 18px;
+        color: #6b4245;
+        background: #fffaf8;
+        box-shadow: 0 22px 60px rgba(91, 40, 48, 0.35);
+        font: 500 15px/1.5 "DM Sans", sans-serif;
+        text-align: center;
+        translate: -50% -50%;
+        white-space: pre-line;
+        cursor: pointer;
+      }
+
+      .catch-card strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #ab5f60;
+        font: 500 27px/1.25 "Dancing Script", cursive;
+      }
+
+      .routes {
+        position: absolute;
+        z-index: 4;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.8s ease;
+      }
+
+      .routes.is-running { opacity: 1; }
+
+      /* Invisible: only the geometry the vehicles follow. */
+      .route-line {
+        fill: none;
+        stroke: none;
+      }
+
+      .route-vehicle { fill: #ad6263; }
+
+      .event-map-link {
+        position: relative;
+        display: inline-flex;
+        margin: 0;
+        width: 108px;
+        height: 94px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        color: #ad6263;
+        background: transparent;
+        text-decoration: none;
+        opacity: 0;
+        transform: translateY(34px) scale(0.35) rotate(-18deg);
+        transition: transform 0.24s ease;
+      }
+
+      .event-map-link .map-pin {
+        position: relative;
+        z-index: 1;
+        width: 47px;
+        height: 53px;
+        fill: currentColor;
+        filter: drop-shadow(0 5px 5px rgba(125, 67, 69, 0.24));
+      }
+
+      .event-map-link .map-illustration {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: 54px;
+        filter: drop-shadow(0 5px 5px rgba(98, 79, 66, 0.18));
+      }
+
+      .event-map-link::before {
+        content: "";
+        position: absolute;
+        top: 52px;
+        left: 50%;
+        width: 31px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(111, 71, 65, 0.2);
+        filter: blur(2px);
+        transform: translateX(-50%);
+      }
+
+      .event-map-link:hover,
+      .event-map-link:focus-visible {
+        color: #985657;
+        outline: none;
+      }
+
+      @keyframes map-pin-bounce {
+        0%, 18%, 54%, 100% { transform: translateY(0) scale(1); }
+        9% { transform: translateY(-12px) scale(1.08, 0.94); }
+        28% { transform: translateY(1px) scale(0.93, 1.1); }
+        39% { transform: translateY(-5px) scale(1.03, 0.98); }
+      }
+
+      @keyframes map-pin-shadow {
+        0%, 18%, 54%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+        9% { opacity: 0.18; transform: translateX(-50%) scale(0.58); }
+        28% { opacity: 0.65; transform: translateX(-50%) scale(1.12); }
+      }
+
+      @keyframes map-link-arrive {
+        0% { opacity: 0; transform: translateY(34px) scale(0.35) rotate(-18deg); }
+        58% { opacity: 1; transform: translateY(-6px) scale(1.2) rotate(5deg); }
+        78% { transform: translateY(2px) scale(0.93) rotate(-2deg); }
+        100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+      }
+
+      .event-closing {
+        margin: 24px 0 0;
+        color: #967572;
+        font: 400 16px/1.2 "Dancing Script", cursive;
+      }
+
+      .couple-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      /* Desktop: từ 1280px trở lên. */
+      @media (min-width: 1280px) {
+        .card-panel-left .couple-intro {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          max-width: none;
+          height: 100%;
+          margin: 0;
+          transform: none;
+        }
+
+        .card-panel-left .couple-names {
+          display: none;
+        }
+
+        .card-panel-left .desktop-save-date {
+          position: absolute;
+          top: 15.5%;
+          left: 9.5%;
+          width: 70%;
+          display: block;
+        }
+
+        .card-panel-left .tear-calendar { display: none; }
+
+        .card-panel-left .calendar-card {
+          position: absolute;
+          top: 41.5%;
+          left: 56.7%;
+        }
+
+        .card-panel-left .calendar-card::before { display: none; }
+
+        .card-panel-left .countdown {
+          position: absolute;
+          top: calc(41.5% - 64px);
+          margin-top: 0;
+          left: 56.7%;
+          width: 272px;
+          justify-content: center;
+        }
+      }
+
+      /* Sheets are stacked with today on top; tearing them off one by one ends on the wedding day. */
+      .tear-calendar {
+        position: relative;
+        width: 76px;
+        height: 84px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .tear-sheet {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        overflow: hidden;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 7px;
+        color: #745e58;
+        background: #fffdfb;
+        box-shadow: 0 3px 10px rgba(105, 43, 47, 0.2);
+        transform-origin: 20% 0;
+      }
+
+      .tear-month {
+        align-self: stretch;
+        padding: 5px 0 4px;
+        color: #fff;
+        background: #bd5157;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .tear-day {
+        margin: auto 0;
+        color: #ab5f60;
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .tear-weekday {
+        margin-bottom: 6px;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .tear-sheet.is-wedding { border: 2px solid #bd5157; }
+      .tear-sheet.is-wedding .tear-weekday::after { content: " ♥"; color: #bd5157; }
+
+      .countdown {
+        position: relative;
+        display: flex;
+        margin-top: 40px;
+        align-items: stretch;
+        color: #745e58;
+      }
+
+      /* Each crossing of the track, out or back, lasts exactly 10 seconds; the script aligns it with the countdown. */
+      .bike-track {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 8px);
+        left: 0;
+        height: 46px;
+        container-type: inline-size;
+        border-bottom: 1px dashed rgba(174, 104, 100, 0.45);
+      }
+
+      .bike {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 66px;
+        fill: none;
+        stroke: #ab5f60;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        overflow: visible;
+        animation: bike-ride 20s linear infinite;
+      }
+
+      .bike-wheel {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: bike-wheel-spin 1s linear infinite;
+      }
+
+      /* The flips take 0.6s at each end, so the bike turns round instead of jumping back. */
+      @keyframes bike-ride {
+        0% { translate: 0; transform: scaleX(-1); }
+        3% { transform: scaleX(1); }
+        50% { translate: calc(100cqw - 66px); transform: scaleX(1); }
+        53% { transform: scaleX(-1); }
+        100% { translate: 0; transform: scaleX(-1); }
+      }
+
+      @keyframes bike-wheel-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .countdown-unit {
+        display: flex;
+        min-width: 62px;
+        padding: 0 8px;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .countdown-value {
+        display: flex;
+        color: #ab5f60;
+        font: 500 27px/1.1 "DM Sans", sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Split-flap card: two still halves, and two leaves that fall over them when the number changes. */
+      .flip-card {
+        position: relative;
+        display: block;
+        width: 1.85em;
+        height: 1.6em;
+        perspective: 160px;
+        filter: drop-shadow(0 3px 5px rgba(91, 57, 60, 0.18));
+      }
+
+      /* A DM Sans tabular digit is about 0.56em; the card grows from three digits to keep a margin each side. */
+      [data-unit="days"] .flip-card { width: max(1.85em, calc(var(--digits) * 0.56em + 0.6em)); }
+
+      .flip-half {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        overflow: hidden;
+        backface-visibility: hidden;
+      }
+
+      .flip-half span {
+        display: block;
+        height: 1.6em;
+        line-height: 1.6em;
+        text-align: center;
+      }
+
+      .flip-top,
+      .flip-leaf-top {
+        top: 0;
+        border-radius: 6px 6px 0 0;
+        border-bottom: 1px solid rgba(171, 95, 96, 0.35);
+        background: #fffdfb;
+        transform-origin: bottom;
+      }
+
+      .flip-bottom,
+      .flip-leaf-bottom {
+        top: 50%;
+        border-radius: 0 0 6px 6px;
+        background: #fbefec;
+        transform-origin: top;
+      }
+
+      .flip-bottom span,
+      .flip-leaf-bottom span { margin-top: -0.8em; }
+
+      .countdown-label {
+        color: #aa6766;
+        font: 600 9px/1 "DM Sans", sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .couple-names {
+        margin: 2px 0 0;
+        color: #ab5f60;
+        font: 500 clamp(38px, 4.3vw, 68px)/0.93 "Dancing Script", cursive;
+      }
+
+      .desktop-save-date {
+        display: none;
+        margin: 0;
+        color: #ab5f60;
+        font: 500 clamp(48px, 5vw, 80px)/0.9 "Dancing Script", cursive;
+      }
+
+      .couple-names .name { display: block; }
+
+      .couple-names .name,
+      .desktop-save-date,
+      .tear-calendar,
+      .calendar-card,
+      .countdown,
+      .panel-label {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(24px);
+        transition: opacity 0.66s ease, filter 0.7s ease, transform 0.86s cubic-bezier(0.12, 0.9, 0.2, 1);
+      }
+
+      .name-heart {
+        display: inline-grid;
+        margin: 0 7px;
+        color: #bd5157;
+        font: 400 0.54em/1 "DM Sans", sans-serif;
+        vertical-align: middle;
+        transform: translateY(-0.02em);
+      }
+
+      .calendar-card {
+        position: relative;
+        width: min(100%, 272px);
+        margin-top: 4px;
+        padding: 13px 15px 15px;
+        border-top: 1px solid rgba(174, 104, 100, 0.48);
+        border-bottom: 1px solid rgba(174, 104, 100, 0.48);
+        color: #745e58;
+      }
+
+      .calendar-card::before {
+        content: "SAVE THE DATE";
+        position: absolute;
+        bottom: calc(100% + 13px);
+        left: 50%;
+        width: max-content;
+        color: #aa6766;
+        font: 600 10px/1 "DM Sans", sans-serif;
+        letter-spacing: 0.28em;
+        transform: translateX(-50%);
+      }
+
+      .calendar-heading {
+        margin: 0 0 10px;
+        color: #aa6766;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        font-size: 11px;
+      }
+
+      .calendar-grid span {
+        display: grid;
+        min-width: 22px;
+        aspect-ratio: 1;
+        place-items: center;
+      }
+
+      .calendar-grid .weekday {
+        color: #aa8880;
+        font-size: 8px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .calendar-grid .date-heart {
+        position: relative;
+        z-index: 0;
+        isolation: isolate;
+        color: #fffaf8;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-shadow: 0 1px 1px rgba(105, 43, 47, 0.32);
+      }
+
+      .calendar-grid .date-heart::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        width: 35px;
+        height: 33px;
+        color: #c94f58;
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54Z'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54Z'/%3E%3C/svg%3E") center / contain no-repeat;
+        filter: drop-shadow(0 2px 2px rgba(128, 61, 61, 0.22));
+        transform: translate(-50%, -46%) scaleX(1.08);
+      }
+
+      .calendar-grid .date-heart::after {
+        content: "";
+        position: absolute;
+        z-index: -2;
+        top: 50%;
+        left: 50%;
+        width: 62px;
+        height: 56px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 173, 177, 0.98) 0%, rgba(231, 76, 88, 0.74) 32%, rgba(231, 76, 88, 0.3) 56%, transparent 76%);
+        filter: blur(5px);
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(1);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      /* Until the arrow lands, the 20th looks like any other day. */
+      .calendar-grid .date-heart:not(.is-hit) { color: inherit; text-shadow: none; }
+      .calendar-grid .date-heart:not(.is-hit)::before { opacity: 0; }
+      .calendar-grid .date-heart.is-hit::before { animation: calendar-heart-arrive 0.45s ease-out both; }
+      .calendar-grid .date-heart.is-hit::after { animation: calendar-heart-aura 2.8s 0.2s ease-in-out infinite backwards; }
+
+      .cupid {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 1px;
+        height: 1px;
+        overflow: visible;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        cursor: pointer;
+      }
+
+      @keyframes calendar-heart-arrive {
+        0% { opacity: 0; filter: drop-shadow(0 0 0 rgba(215, 91, 98, 0)); transform: translate(-50%, -46%) scaleX(1.08); }
+        100% { opacity: 1; filter: drop-shadow(0 0 16px rgba(231, 76, 88, 0.95)); transform: translate(-50%, -46%) scaleX(1.08); }
+      }
+
+      @keyframes calendar-heart-aura {
+        0%, 100% { opacity: 0.58; transform: translate(-55%, -52%) scale(0.86); }
+        28% { opacity: 1; transform: translate(-44%, -55%) scale(1.08); }
+        58% { opacity: 0.66; transform: translate(-53%, -43%) scale(0.94); }
+        78% { opacity: 0.9; transform: translate(-47%, -50%) scale(1.02); }
+      }
+
+      .carousel-nav {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        left: 0;
+        z-index: 130;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+      }
+
+      .carousel-button {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid rgba(185, 95, 97, 0.82);
+        border-radius: 50%;
+        color: #7c474e;
+        background: rgba(255, 250, 248, 0.96);
+        font: 500 30px/1 "DM Sans", sans-serif;
+        cursor: pointer;
+        pointer-events: auto;
+        box-shadow: 0 6px 18px rgba(91, 57, 60, 0.28);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .carousel-button::after {
+        position: absolute;
+        inset: -5px;
+        border: 1px solid rgba(224, 140, 142, 0.48);
+        border-radius: inherit;
+        content: "";
+        animation: arrow-ripple 1.8s ease-out infinite;
+      }
+
+      .carousel-button[data-direction="previous"] { animation: nudge-left 1.8s ease-in-out infinite; }
+      .carousel-button[data-direction="next"] { animation: nudge-right 1.8s ease-in-out infinite; }
+
+      .carousel-button:disabled { opacity: 0; animation: none; cursor: default; }
+      .carousel-button:disabled::after { animation: none; }
+      .carousel-button:not(:disabled):hover { transform: scale(1.08); }
+
+      @keyframes nudge-left { 0%, 100% { transform: translateX(0) scale(1); } 42% { transform: translateX(-7px) scale(1.08); } 62% { transform: translateX(-3px) scale(1.02); } }
+      @keyframes nudge-right { 0%, 100% { transform: translateX(0) scale(1); } 42% { transform: translateX(7px) scale(1.08); } 62% { transform: translateX(3px) scale(1.02); } }
+      @keyframes arrow-ripple { 0%, 45% { opacity: 0; transform: scale(0.78); } 55% { opacity: 0.75; } 100% { opacity: 0; transform: scale(1.32); } }
+      @keyframes carousel-nav-reveal {
+        0% { opacity: 0; transform: translateY(-50%) scale(.92); }
+        42% { opacity: .48; transform: translateY(-50%) scale(1); }
+        72% { opacity: .72; transform: translateY(-50%) scale(1); }
+        100% { opacity: 1; transform: translateY(-50%) scale(1); }
+      }
+      @keyframes carousel-button-prompt {
+        0%, 100% { opacity: 0; background: rgba(255, 250, 248, 0); box-shadow: 0 0 0 rgba(91, 57, 60, 0); }
+        10% { opacity: .48; background: rgba(255, 250, 248, .48); box-shadow: 0 3px 10px rgba(91, 57, 60, .12); }
+        18%, 45% { opacity: 1; background: rgba(255, 250, 248, .96); box-shadow: 0 6px 18px rgba(91, 57, 60, .28); }
+        50% { opacity: 0; background: rgba(255, 250, 248, 0); box-shadow: 0 0 0 rgba(91, 57, 60, 0); }
+      }
+
+      .opening.is-unsealing .opening-envelope .flap {
+        animation: openFlap 0.6s 0.85s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      }
+
+      .opening.is-unsealing .opening-envelope .letter {
+        z-index: 2;
+        animation: openLetter 0.65s 1.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      }
+
+      @keyframes openFlap {
+        from { z-index: 5; transform: rotateX(0) }
+        50% { z-index: 1 }
+        to { z-index: 1; transform: rotateX(178deg) }
+      }
+      @keyframes openLetter { from { transform: translateY(0) } to { transform: translateY(-50px) } }
+
+      .opening.is-open .invitation-card {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .opening.is-open .card-panel {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.92s;
+      }
+
+      .opening.is-open .card-panel-left .panel-background {
+        opacity: 1;
+        filter: blur(0) saturate(1);
+        transform: translateY(0) scale(1);
+        transition-delay: 1.04s;
+      }
+
+      .opening.is-open .panel-content {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 1.18s;
+      }
+
+      .opening.is-open .card-panel-left .panel-content {
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+        transition-delay: 1.28s;
+      }
+
+      .opening.is-open .couple-names .name:first-child { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 1.5s; }
+      .opening.is-open .couple-names .name:last-child { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 1.7s; }
+      .opening.is-open .tear-calendar { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 1.66s; }
+      .opening.is-open .desktop-save-date { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 1.42s; }
+      .opening.is-open .calendar-card { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 1.74s; }
+      .opening.is-open .countdown { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 2s; }
+      .opening.is-open .panel-label { opacity: 1; filter: blur(0); transform: translateY(0); transition-delay: 1.28s; }
+      .opening.is-open .event-details > :not(.event-map-link) { opacity: 1; filter: blur(0); transform: translateY(0); }
+      .opening.is-open .event-details > :nth-child(1) { transition-delay: 1.28s; }
+      .opening.is-open .event-details > :nth-child(2) { transition-delay: 1.42s; }
+      .opening.is-open .event-details > :nth-child(3) { transition-delay: 1.54s; }
+      .opening.is-open .event-details > :nth-child(4) { transition-delay: 1.66s; }
+      .opening.is-open .event-details > :nth-child(5) { transition-delay: 1.8s; }
+      .opening.is-open .event-details > :nth-child(6) { transition-delay: 1.9s; }
+      .opening.is-open .event-details > :nth-child(7) { transition-delay: 2s; }
+      .opening.is-open .event-details > :nth-child(10) { transition-delay: 2.34s; }
+      .opening.is-open .event-map-link {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+        animation: map-link-arrive 0.78s 2.12s cubic-bezier(0.18, 0.88, 0.24, 1) backwards;
+      }
+      .opening.is-open .event-map-link .map-pin { animation: map-pin-bounce 1.85s 2.9s ease-in-out infinite; }
+      .opening.is-open .event-map-link::before { animation: map-pin-shadow 1.85s 2.9s ease-in-out infinite; }
+
+      .opening.is-open .card-floral {
+        opacity: 0.96;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .opening.is-open .card-grass {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes floral-top-drift {
+        0%, 100% { transform: translateX(-50%) translateY(0) rotate(-0.6deg) scale(1); }
+        50% { transform: translateX(-49%) translateY(7px) rotate(0.8deg) scale(1.018); }
+      }
+
+      @keyframes floral-cluster-drift-one {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg) scale(1); }
+        45% { transform: translate3d(7px, 5px, 0) rotate(1.1deg) scale(1.025); }
+        72% { transform: translate3d(-3px, 2px, 0) rotate(0.2deg) scale(1.008); }
+      }
+
+      @keyframes floral-cluster-drift-two {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0.8deg) scale(1); }
+        32% { transform: translate3d(-8px, 7px, 0) rotate(-1.05deg) scale(1.016); }
+        66% { transform: translate3d(4px, -2px, 0) rotate(0.35deg) scale(1.028); }
+      }
+
+      @keyframes floral-cluster-drift-three {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.3deg) scale(1); }
+        38% { transform: translate3d(5px, -3px, 0) rotate(0.95deg) scale(1.02); }
+        76% { transform: translate3d(-6px, 6px, 0) rotate(-0.8deg) scale(1.01); }
+      }
+
+      @keyframes grass-wind-one {
+        0%, 18%, 100% { transform: translate3d(0, 0, 0) skewX(0deg) rotate(0deg) scale(1.04); }
+        35% { transform: translate3d(-8px, -2px, 0) skewX(-2.4deg) rotate(-0.55deg) scale(1.05); }
+        52% { transform: translate3d(-3px, -1px, 0) skewX(-0.75deg) rotate(-0.16deg) scale(1.045); }
+        69% { transform: translate3d(6px, -3px, 0) skewX(1.75deg) rotate(0.4deg) scale(1.05); }
+        84% { transform: translate3d(2px, -1px, 0) skewX(0.45deg) rotate(0.09deg) scale(1.045); }
+      }
+
+      @keyframes grass-wind-two {
+        0%, 24%, 100% { transform: translate3d(0, 0, 0) skewX(0deg) rotate(0deg) scale(1.06); }
+        39% { transform: translate3d(9px, -4px, 0) skewX(2.8deg) rotate(0.62deg) scale(1.075); }
+        58% { transform: translate3d(3px, -1px, 0) skewX(0.8deg) rotate(0.16deg) scale(1.065); }
+        77% { transform: translate3d(-7px, -2px, 0) skewX(-1.9deg) rotate(-0.42deg) scale(1.07); }
+      }
+
+      @keyframes grass-wind-three {
+        0%, 15%, 100% { transform: translate3d(0, 0, 0) skewX(0deg) rotate(0deg) scale(1.05); }
+        31% { transform: translate3d(-6px, -3px, 0) skewX(-2.1deg) rotate(-0.46deg) scale(1.065); }
+        49% { transform: translate3d(4px, -1px, 0) skewX(1.1deg) rotate(0.24deg) scale(1.055); }
+        72% { transform: translate3d(8px, -4px, 0) skewX(2.5deg) rotate(0.55deg) scale(1.07); }
+      }
+
+      .falling-petal {
+        position: absolute;
+        top: -28px;
+        left: var(--petal-left);
+        z-index: 2;
+        width: var(--petal-size);
+        height: var(--petal-height);
+        border-radius: 72% 28% 72% 28%;
+        background: var(--petal-color);
+        box-shadow: inset -1px -2px 3px rgba(128, 65, 72, 0.14);
+        opacity: 0;
+        pointer-events: none;
+        animation: petal-fall var(--petal-duration) linear forwards;
+      }
+
+      @keyframes petal-fall {
+        0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+        8% { opacity: 0.78; }
+        100% { opacity: 0; transform: translate3d(var(--petal-drift), calc(100dvh + 70px), 0) rotate(var(--petal-rotation)); }
+      }
+
+      .opening.is-open.is-closing .card-panel {
+        opacity: 0;
+        transform: translateY(8px);
+        transition-delay: 0s;
+      }
+
+      .opening.is-open.is-closing .card-floral,
+      .opening.is-open.is-closing .card-grass {
+        opacity: 0;
+        transition-delay: 0s;
+      }
+
+      .opening.is-open .invitation-card::before {
+        animation: openLeftPanel 0.9s 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      .opening.is-open .invitation-card::after {
+        animation: openRightPanel 0.9s 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      .opening.is-open.is-closing .invitation-card {
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -44%) scale(0.62) scaleX(0.55) rotateY(-8deg);
+        transition: opacity 0.28s ease 0.48s, transform 0.56s cubic-bezier(0.4, 0, 0.2, 1) 0.42s;
+      }
+
+      .opening.is-open.is-closing .invitation-card::before {
+        animation: closeLeftPanel 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      .opening.is-open.is-closing .invitation-card::after {
+        animation: closeRightPanel 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      @keyframes openLeftPanel {
+        0% { transform: rotateY(92deg); filter: brightness(0.62) }
+        55% { transform: rotateY(36deg); filter: brightness(0.82) }
+        100% { transform: rotateY(0); filter: brightness(1) }
+      }
+
+      @keyframes openRightPanel {
+        0% { transform: rotateY(-92deg); filter: brightness(0.62) }
+        55% { transform: rotateY(-36deg); filter: brightness(0.82) }
+        100% { transform: rotateY(0); filter: brightness(1) }
+      }
+
+      @keyframes closeLeftPanel {
+        0% { transform: rotateY(0); filter: brightness(1) }
+        45% { transform: rotateY(36deg); filter: brightness(0.82) }
+        100% { transform: rotateY(92deg); filter: brightness(0.62) }
+      }
+
+      @keyframes closeRightPanel {
+        0% { transform: rotateY(0); filter: brightness(1) }
+        45% { transform: rotateY(-36deg); filter: brightness(0.82) }
+        100% { transform: rotateY(-92deg); filter: brightness(0.62) }
+      }
+
+      /* Tablet và điện thoại: tối đa 1279px. */
+      @media (max-width: 1279px) {
+        .opening::before,
+        .opening::after {
+          width: 100vw;
+          height: 100vw;
+        }
+
+        .invite-copy { top: max(14%, env(safe-area-inset-top)); }
+
+        .opening-content p {
+          margin-bottom: 12px;
+          font-size: 10px;
+          letter-spacing: 0.22em;
+        }
+
+        .opening-content h1 {
+          font-size: clamp(48px, 15vw, 72px);
+          line-height: 0.98;
+        }
+
+        .envelope-positioner { top: 56%; }
+
+        .enter-button {
+          width: 136px;
+          height: 136px;
+        }
+
+        .invitation-card {
+          width: 100vw;
+          height: 100dvh;
+          padding: 0;
+          border-radius: 0;
+        }
+
+        .card-floral {
+          width: 118%;
+          height: 24%;
+        }
+
+        .card-floral-top { top: -10%; }
+        .card-grass { height: 24%; }
+
+        .card-panel { padding: 52px 18px; }
+        .panel-label { font-size: clamp(46px, 12vw, 72px); }
+
+        .card-panels {
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scroll-behavior: smooth;
+          scrollbar-width: none;
+        }
+
+        .card-panels::-webkit-scrollbar { display: none; }
+
+        .card-panel {
+          flex-basis: 100%;
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
+        }
+
+        .opening.is-open .carousel-nav { display: flex; }
+        .opening.is-open.show-carousel-nav .carousel-nav {
+          opacity: 1;
+          pointer-events: auto;
+          animation: carousel-nav-reveal 1.35s cubic-bezier(.2, .8, .22, 1) both;
+        }
+        .opening.is-open.show-carousel-nav .carousel-button:not(:disabled) {
+          animation: carousel-button-prompt 6s 1.35s ease-in-out infinite, nudge-right 1.8s 1.35s ease-in-out infinite;
+        }
+        .opening.is-open.show-carousel-nav .carousel-button[data-direction="previous"]:not(:disabled) {
+          animation: carousel-button-prompt 6s 1.35s ease-in-out infinite, nudge-left 1.8s 1.35s ease-in-out infinite;
+        }
+        .opening.is-open.is-closing .carousel-nav { display: none; }
+
+        .card-panel-left .calendar-card { display: none; }
+        .card-panel-left .couple-names { display: none; }
+        .card-panel-left .desktop-save-date { display: block; }
+      }
+
+      /* Tablet: 768px–1279px, dùng ngày gọn thay cho lịch. */
+      @media (min-width: 768px) and (max-width: 1279px) {
+        .invite-copy {
+          top: max(17%, env(safe-area-inset-top));
+          width: min(100% - 72px, 760px);
+        }
+
+        .opening-content p {
+          margin-bottom: 26px;
+          font-size: 12px;
+          letter-spacing: 0.28em;
+        }
+
+        .opening-content h1 {
+          font-size: clamp(68px, 7.5vw, 94px);
+          line-height: 1.02;
+        }
+
+        .envelope-positioner { top: 61%; }
+
+        .enter-button {
+          width: 154px;
+          height: 154px;
+        }
+
+        .opening-envelope { transform: scale(0.76); }
+
+        .card-panel-left .panel-background-slide {
+          background-position: center bottom;
+          background-size: auto 65%;
+        }
+
+        .card-panel-left .couple-intro {
+          position: absolute;
+          top: 11%;
+          right: 0;
+          left: 0;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          gap: 26px;
+          transform: none;
+        }
+
+        .card-panel-left .couple-names {
+          font-size: clamp(50px, 6.7vw, 72px);
+        }
+
+      }
+
+      /* Điện thoại: tối đa 767px, dùng ngày gọn thay cho lịch. */
+      @media (max-width: 767px) {
+        /* A colour filter on a full-screen moving photo is costly on phones and barely visible. */
+        .card-panel-left .panel-background-slide { background-size: auto 60%; filter: none; }
+
+        .invite-copy {
+          top: max(22%, env(safe-area-inset-top));
+          width: min(100% - 32px, 520px);
+        }
+
+        .opening-content p { margin-bottom: 22px; }
+
+        .envelope-positioner { top: 58%; }
+
+        .card-panel-left .couple-intro {
+          position: absolute;
+          top: 10%;
+          right: 0;
+          left: 0;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          gap: 14px;
+          transform: none;
+        }
+
+      }
+
+      @media (max-width: 767px) and (max-height: 700px) {
+        .card-panel-left .panel-background-slide { background-size: auto 56%; }
+      }
+
+      @media (max-height: 650px) and (orientation: landscape) {
+        .invite-copy { top: 7%; }
+        .opening-content h1 { font-size: clamp(42px, 7vw, 58px); }
+        .envelope-positioner { top: 66%; }
+        .enter-button { width: 118px; height: 118px; }
+        .invitation-card { height: 88dvh; }
+        .card-panel { padding: 28px 46px; }
+        .panel-label { font-size: clamp(48px, 7vw, 68px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .heart,
+        .click-heart {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main
+      class="opening"
+      id="opening"
+      aria-label="Lời mời cưới của Thái và Nhung"
+    >
+      <canvas id="dust"></canvas>
+      <button class="gate" id="gate" type="button" hidden>
+        <span class="gate-icon" aria-hidden="true">💌</span>
+        <strong>Bạn có thư mới</strong>
+        <span>Nhấn để nhận thư</span>
+      </button>
+      <div class="opening-content">
+        <div class="invite-copy">
+          <p>Thái &amp; Nhung</p>
+          <h1>Một lời hẹn<br /><em>gửi yêu thương</em></h1>
+        </div>
+        <div class="envelope-positioner">
+          <div class="guest-outer" id="guest-outer" hidden>
+            <span class="guest-lead guest-lead-fade" id="guest-outer-lead">Dành cho</span>
+            <span class="guest-name is-pending" id="guest-outer-name"></span>
+          </div>
+          <svg class="dove" id="dove" viewBox="0 0 96 72" aria-hidden="true">
+            <path d="M6 30 26 38Q36 34 48 38L62 30Q66 20 75 21Q84 22 83 31Q82 36 77 38Q76 52 60 57Q46 61 34 52L10 54 22 45Z" />
+            <path d="M82 28 92 32 82 34Z" fill="#e9a15c" />
+            <circle cx="75" cy="29" r="1.8" fill="#4a3b38" />
+            <path d="M46 57v10m10-11v11" stroke="#e9a15c" stroke-width="2" />
+            <path class="dove-wing" d="M40 42Q34 16 12 4Q40 6 52 18Q62 28 60 42Q50 48 40 42Z" fill="#f1e8dc" />
+          </svg>
+          <button id="enter" class="enter-button" aria-label="Mở thiệp mời">
+            <span class="opening-envelope" aria-hidden="true"
+              ><span class="heart heart-one"></span
+              ><span class="heart heart-two"></span
+              ><span class="heart heart-three"></span
+              ><span class="heart heart-four"></span
+              ><span class="heart heart-five"></span><span class="back"></span
+              ><span class="letter"><i></i><i></i><i></i><i></i></span
+              ><span class="pocket"></span><span class="flap"></span
+              ><span class="seal"><span class="seal-half">T♥N</span><span class="seal-half">T♥N</span></span
+              ><svg class="stamper" viewBox="0 0 44 78">
+                <circle cx="22" cy="13" r="12" fill="#8a5632" />
+                <path d="M16 22 H28 L31 52 H13 Z" fill="#a66b3f" />
+                <rect x="9" y="51" width="26" height="9" rx="2" fill="#e8c27a" />
+                <rect x="2" y="59" width="40" height="19" rx="6" fill="#c99a4b" />
+                <circle cx="18" cy="10" r="3.5" fill="#c28a5c" /></svg
+            ></span>
+          </button>
+        </div>
+      </div>
+      <section class="invitation-card" aria-label="Thiệp mời cưới">
+        <div class="card-floral card-floral-top" aria-hidden="true">
+          <span class="floral-cluster"></span><span class="floral-cluster"></span><span class="floral-cluster"></span>
+        </div>
+        <div class="card-grass" aria-hidden="true">
+          <span class="grass-strip"></span><span class="grass-strip"></span><span class="grass-strip"></span>
+        </div>
+        <button class="bouquet" id="bouquet" type="button" aria-label="Tung hoa cưới">
+          <svg viewBox="0 0 62 78" aria-hidden="true">
+            <path d="M14 40 31 76 48 40Z" fill="#f4d9c6" />
+            <path d="M22 42 31 76 38 42Z" fill="#ecc7b0" />
+            <path d="M12 30Q2 26 4 16q12 0 14 12ZM50 30q10-4 8-14-12 0-14 12Z" fill="#8fab8a" />
+            <circle cx="19" cy="31" r="11" fill="#e9959e" /><circle cx="43" cy="31" r="11" fill="#f2b8bd" />
+            <circle cx="31" cy="19" r="13" fill="#d96b78" /><circle cx="18" cy="17" r="8" fill="#fffdf8" />
+            <circle cx="45" cy="17" r="8" fill="#a9bcd8" /><circle cx="31" cy="36" r="9" fill="#fffdf8" />
+            <circle cx="31" cy="19" r="4" fill="#f7c76b" /><circle cx="18" cy="17" r="2.6" fill="#f7c76b" />
+            <circle cx="31" cy="36" r="3" fill="#f7c76b" />
+            <path d="M23 54h16M31 54l-9 12M31 54l9 12" stroke="#b9525c" stroke-width="3" stroke-linecap="round" fill="none" />
+          </svg>
+          <span>Nhấn để nhận quà</span>
+        </button>
+        <div class="card-panels" id="card-panels">
+          <div class="card-panel card-panel-left">
+            <div class="panel-background" aria-hidden="true">
+              <div class="panel-background-slide from-left is-active"></div>
+              <div class="panel-background-slide"></div>
+            </div>
+            <div class="panel-content couple-intro">
+              <p class="desktop-save-date">Save the date</p>
+              <p class="couple-names"><span class="name">Xuân Thái</span><span class="name">Hồng Nhung</span></p>
+              <button class="tear-calendar" id="tear-calendar" type="button" aria-label="Ngày cưới 20 tháng 12 năm 2026. Chạm để xé lịch lại"></button>
+              <div class="countdown" id="countdown" role="timer" aria-label="Thời gian còn lại đến ngày cưới">
+                <div class="bike-track" aria-hidden="true">
+                  <svg class="bike" id="bike" viewBox="0 0 66 45">
+                    <g class="bike-wheel"><circle cx="13" cy="35" r="9" /><path d="M13 26v18M4 35h18" stroke-width=".7" /></g>
+                    <g class="bike-wheel"><circle cx="51" cy="35" r="9" /><path d="M51 26v18M42 35h18" stroke-width=".7" /></g>
+                    <path d="M13 35 24 23H44L31 35H13M24 21l7 14M51 35 43 18h5M20 21h9" />
+                    <!-- Groom pedals -->
+                    <path d="M28 19 36 23 31 30"><animate attributeName="d" dur="1s" begin="0s" repeatCount="indefinite" values="M28 19 36 23 31 30;M28 19 36 26 35 34;M28 19 31 29 31 38;M28 19 33 26 27 34;M28 19 36 23 31 30" /></path>
+                    <path d="M28 19 36 23 31 30"><animate attributeName="d" dur="1s" begin="-0.5s" repeatCount="indefinite" values="M28 19 36 23 31 30;M28 19 36 26 35 34;M28 19 31 29 31 38;M28 19 33 26 27 34;M28 19 36 23 31 30" /></path>
+                    <path d="M28 19 36 9l9 9" />
+                    <circle cx="39" cy="5" r="4" fill="#ab5f60" />
+                    <!-- Bride rides on the rear rack, veil flying behind -->
+                    <path d="M14 23h10M17 11l-5 12h12Z" fill="#fffaf8" />
+                    <path d="M18 14l10 1M20 23l5 8" />
+                    <circle cx="18" cy="7" r="3.6" fill="#fffaf8" />
+                    <path d="M16 4Q8 2 2 9q7-1 13 1" stroke-width="1" fill="#f7c2c4" />
+                  </svg>
+                </div>
+                <div class="countdown-unit"><span class="countdown-value" data-unit="days">0</span><span class="countdown-label">Ngày</span></div>
+                <div class="countdown-unit"><span class="countdown-value" data-unit="hours">00</span><span class="countdown-label">Giờ</span></div>
+                <div class="countdown-unit"><span class="countdown-value" data-unit="minutes">00</span><span class="countdown-label">Phút</span></div>
+                <div class="countdown-unit"><span class="countdown-value" data-unit="seconds">00</span><span class="countdown-label">Giây</span></div>
+              </div>
+              <div class="calendar-card" aria-label="Tháng 12 năm 2026, ngày 20 được đánh dấu">
+                <p class="calendar-heading">Tháng 12 · 2026</p>
+                <div class="calendar-grid" aria-hidden="true">
+                  <span class="weekday">CN</span><span class="weekday">T2</span><span class="weekday">T3</span><span class="weekday">T4</span><span class="weekday">T5</span><span class="weekday">T6</span><span class="weekday">T7</span>
+                  <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                  <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                  <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                  <span class="date-heart">20<svg class="cupid" id="cupid">
+                    <!-- Drawn along the x axis from the heart at the origin, the script turns that axis about the bow, which sits in the top-right corner, to follow the aim. -->
+                    <path id="cupid-sight" stroke="#c8202f" stroke-width="1.5" stroke-dasharray="7 6" opacity="0" />
+                    <g id="cupid-scope" opacity="0" stroke="#7c474e" stroke-width="2">
+                      <circle r="24" />
+                      <circle r="14" stroke-width="1" />
+                      <path d="M-34 0H-10M10 0H34M0 -34V-10M0 10V34" />
+                      <circle r="1.8" fill="#c8202f" stroke="none" />
+                    </g>
+                    <g id="cupid-slide">
+                    <g id="cupid-aim">
+                      <g id="cupid-bow" opacity="0">
+                          <g id="cupid-bow-position">
+                        <path d="M162 -32Q126 0 162 32" stroke="#9a6a4f" stroke-width="3.5" />
+                        <path id="cupid-string" d="M162 -32 162 0 162 32" stroke="#ab8d86" stroke-width="1" />
+                          </g>
+                      </g>
+                    </g>
+                      <g id="cupid-arrow" opacity="0">
+                        <path d="M5 0H44" stroke="#7c474e" stroke-width="2" />
+                        <path d="M0 0 9 -4.5 7 0 9 4.5Z" fill="#7c474e" />
+                        <path d="M36 0 41 -6H49L44 0 49 6H41Z" fill="#e8707c" />
+                      </g>
+                    </g>
+                  </svg></span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                  <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-panel card-panel-right">
+            <svg class="routes" id="routes" aria-hidden="true">
+              <path class="route-line" /><path class="route-line" /><path class="route-line" />
+              <!-- Vehicles are drawn facing right, centred on the origin. -->
+              <g class="route-vehicle">
+                <path d="M16 0Q16-2.5 11-2.5H4L-4-14H-8L-4-2.5H-10L-13-7H-16L-14 0L-16 7H-13L-10 2.5H-4L-8 14H-4L4 2.5H11Q16 2.5 16 0Z" />
+              </g>
+              <g class="route-vehicle">
+                <path d="M-17 5V-2Q-17-4-14-4L-9-11Q-8-12-6-12H5Q7-12 8-11L13-4Q18-3 18 1V5Z" />
+                <path d="M-7-9H-1V-4H-11ZM2-9H5L9-4H2Z" fill="#fffaf8" />
+                <circle cx="-9" cy="6" r="4" fill="#fffaf8" stroke="#6b4245" stroke-width="2.2" /><circle cx="10" cy="6" r="4" fill="#fffaf8" stroke="#6b4245" stroke-width="2.2" />
+              </g>
+              <g class="route-vehicle">
+                <path d="M-11 4-5-3H3L8-8H12L10-5 14 2 10 2 7-3 3 4Z" />
+                <path d="M-3-4-1-11Q1-14 4-12L8-8 6-6 2-9 1-4Z" />
+                <circle cx="4" cy="-16" r="3.6" />
+                <circle cx="-10" cy="6" r="5" fill="#fffaf8" stroke="#6b4245" stroke-width="2.2" /><circle cx="12" cy="6" r="5" fill="#fffaf8" stroke="#6b4245" stroke-width="2.2" />
+              </g>
+            </svg>
+            <div class="panel-content event-details">
+              <p class="guest-inside is-pending" id="guest-inside" hidden>Hẹn <span id="guest-inside-name"></span></p>
+              <p class="event-eyebrow">MỘT CUỘC GẶP CHO NGÀY VUI</p>
+              <h2>Lễ thành hôn</h2>
+              <div class="event-couple" aria-label="Xuân Thái và Hồng Nhung">
+                <span class="event-couple-name"><span class="couple-word is-pending">Xuân</span><span class="couple-word is-pending">Thái</span></span>
+                <span class="event-couple-heart" aria-hidden="true">
+                  <i class="event-heart-spark" style="--spark-x:-76px;--spark-y:-68px;--spark-spin:-55deg"></i>
+                  <i class="event-heart-spark" style="--spark-x:74px;--spark-y:-59px;--spark-spin:48deg;--spark-color:#ef8790"></i>
+                  <i class="event-heart-spark" style="--spark-x:-92px;--spark-y:15px;--spark-spin:-76deg;--spark-color:#d46a70"></i>
+                  <i class="event-heart-spark" style="--spark-x:86px;--spark-y:27px;--spark-spin:68deg;--spark-color:#f19aa0"></i>
+                  <i class="event-heart-spark" style="--spark-x:-22px;--spark-y:-102px;--spark-spin:-22deg;--spark-color:#c84e5a"></i>
+                  <i class="event-heart-spark" style="--spark-x:19px;--spark-y:-96px;--spark-spin:26deg;--spark-color:#f4a0a5"></i>
+                  <i class="event-heart-spark" style="--spark-x:-73px;--spark-y:-35px;--spark-spin:-48deg;--spark-color:#e75866"></i>
+                  <i class="event-heart-spark" style="--spark-x:96px;--spark-y:-8px;--spark-spin:82deg;--spark-color:#c84e5a"></i>
+                  <i class="event-heart-spark" style="--spark-x:-57px;--spark-y:61px;--spark-spin:-65deg;--spark-color:#f19aa0"></i>
+                  <i class="event-heart-spark" style="--spark-x:54px;--spark-y:64px;--spark-spin:54deg;--spark-color:#dc6a73"></i>
+                  <i class="event-heart-spark" style="--spark-x:4px;--spark-y:94px;--spark-spin:18deg;--spark-color:#ef8790"></i>
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54Z" /></svg>
+                </span>
+                <span class="event-couple-name"><span class="couple-word is-pending">Hồng</span><span class="couple-word is-pending">Nhung</span></span>
+              </div>
+              <span class="event-divider" aria-hidden="true"></span>
+              <p class="event-time">10:00 · CHỦ NHẬT</p>
+              <p class="event-date">20 · 12 · 2026</p>
+              <p class="event-venue-label">HÔN LỄ ĐƯỢC CỬ HÀNH TẠI</p>
+              <a class="event-map-link" href="https://maps.app.goo.gl/YpgYhAN3KvPm88hE7" target="_blank" rel="noopener noreferrer" aria-label="Mở bản đồ địa điểm tổ chức" title="Mở bản đồ">
+                <svg class="map-illustration" viewBox="0 0 120 62" aria-hidden="true">
+                  <path d="M4 17 43 6l36 10 37-11v40L78 56 43 46 5 56Z" fill="#f8f1ec" stroke="#b9ad98" stroke-width="2" stroke-linejoin="round" />
+                  <path d="m43 6 .2 40M79 16l-.7 40" fill="none" stroke="#d3c9b8" stroke-width="1.5" />
+                  <path d="m10 37 22-13 23 7 22-12 32 10" fill="none" stroke="#9cb6d6" stroke-width="7" stroke-linecap="round" opacity=".9" />
+                  <path d="m13 47 20-9 19 5 24-14 30 7" fill="none" stroke="#e4b13a" stroke-width="5" stroke-linecap="round" />
+                  <path d="m19 21 14 4m15 8 11 8m30-18 15-8" fill="none" stroke="#cfc7bb" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7.25 7.25 0 0 0-7.25 7.25C4.75 15.15 12 22 12 22s7.25-6.85 7.25-12.25A7.25 7.25 0 0 0 12 2.5Z" /><circle cx="12" cy="9.75" r="2.65" fill="#fffaf8" /></svg>
+              </a>
+              <p class="event-closing">Rất mong được sẻ chia niềm vui này cùng mọi người.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <nav class="carousel-nav" aria-label="Chuyển trang thiệp">
+        <button class="carousel-button" type="button" data-direction="previous" aria-label="Xem mảnh bên trái">‹</button>
+        <button class="carousel-button" type="button" data-direction="next" aria-label="Xem mảnh bên phải">›</button>
+      </nav>
+    </main>
+    <script>
+      const opening = document.getElementById("opening"),
+        enterButton = document.getElementById("enter"),
+        cardPanels = document.getElementById("card-panels"),
+        invitationCard = document.querySelector(".invitation-card"),
+        colors = ["#d94c57", "#ef6b73", "#ff9a9e", "#c93348", "#f7c2c4"];
+      const petalColors = ["#f5c6c6", "#e9aeb3", "#f8ded5", "#d8b2b8", "#f1b8a8"];
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isPhone = matchMedia("(max-width: 767px)").matches;
+      const floralClusters = [...document.querySelectorAll(".floral-cluster")];
+      const backgroundSlides = [...document.querySelectorAll(".panel-background-slide")];
+      const backgroundImages = [
+        "assets/bg/bg01.webp", "assets/bg/bg02.webp", "assets/bg/bg03.webp", "assets/bg/bg04.webp",
+        "assets/bg/bg05.webp", "assets/bg/bg06.webp",
+      ];
+      let activeBackground = 0;
+      let backgroundIndex = 0;
+      let petalTimer;
+
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+      // Guest names arrive as an opaque token in the URL hash (see guests.html, which must use the same key and layout).
+      // The hash is never sent to the server, and it stays in the address bar so the link can be copied again.
+      const GUEST_KEY = "thai-nhung-2026";
+      const GUEST_NAME_MAX_LENGTH = 80;
+
+      function decodeGuestName(token) {
+        const binary = atob(token.replace(/-/g, "+").replace(/_/g, "/"));
+        const bytes = Uint8Array.from(binary, (char, index) => char.charCodeAt(0) ^ GUEST_KEY.charCodeAt(index % GUEST_KEY.length));
+        const payload = bytes.slice(1);
+        const checksum = payload.reduce((total, byte) => (total + byte) & 255, 0);
+        if (bytes.length < 2 || bytes[0] !== checksum) throw new Error("Guest token checksum does not match");
+        const name = new TextDecoder("utf-8", { fatal: true }).decode(payload).trim();
+        if (name.length === 0 || name.length > GUEST_NAME_MAX_LENGTH) throw new Error("Guest name has an invalid length");
+        return name;
+      }
+
+      function loadGuestName() {
+        const token = location.hash.slice(1);
+        if (!token) return null;
+        try {
+          return decodeGuestName(token);
+        } catch (error) {
+          console.error("Ignoring invalid guest link:", error);
+          return null;
+        }
+      }
+
+      const guestName = loadGuestName();
+      if (guestName) {
+        document.getElementById("guest-outer-name").textContent = guestName;
+        document.getElementById("guest-outer").hidden = false;
+        document.getElementById("guest-inside-name").textContent = guestName;
+        document.getElementById("guest-inside").hidden = false;
+      }
+
+      const weddingTime = new Date("2026-12-20T10:00:00+07:00").getTime();
+      const countdownValues = Object.fromEntries(
+        [...document.querySelectorAll(".countdown-value")].map((element) => [element.dataset.unit, element]),
+      );
+      const countdownElement = document.getElementById("countdown");
+      const bike = document.getElementById("bike");
+
+      function createFlipCard(element, text) {
+        const card = document.createElement("span");
+        card.className = "flip-card";
+        card.setAttribute("aria-hidden", "true");
+        const halves = ["flip-top", "flip-bottom", "flip-leaf-top", "flip-leaf-bottom"].map((name) => {
+          const half = document.createElement("span");
+          half.className = `flip-half ${name}`;
+          const number = document.createElement("span");
+          number.textContent = text;
+          half.appendChild(number);
+          card.appendChild(half);
+          return half;
+        });
+        element.replaceChildren(card);
+        const [top, bottom, leafTop, leafBottom] = halves;
+        element.flip = { value: text, top, bottom, leafTop, leafBottom, running: [] };
+      }
+
+      function setFlip(element, text) {
+        if (!element.flip) {
+          createFlipCard(element, text);
+          return;
+        }
+        const flip = element.flip;
+        const previous = flip.value;
+        if (previous === text) return;
+        flip.value = text;
+
+        // A hidden tab may not have finished the last turn.
+        flip.running.forEach((animation) => animation.cancel());
+        const show = (half, value) => { half.firstChild.textContent = value; };
+        if (reduceMotion) {
+          [flip.top, flip.bottom, flip.leafTop, flip.leafBottom].forEach((half) => show(half, text));
+          return;
+        }
+        show(flip.top, text);
+        show(flip.bottom, previous);
+        show(flip.leafTop, previous);
+        show(flip.leafBottom, text);
+
+        // The upper leaf falls to the middle, then its other side carries on down and bounces once.
+        const fall = flip.leafTop.animate(
+          [{ transform: "rotateX(0)", filter: "brightness(1)" }, { transform: "rotateX(-90deg)", filter: "brightness(0.75)" }],
+          { duration: 180, easing: "ease-in", fill: "forwards" },
+        );
+        const land = flip.leafBottom.animate(
+          [
+            { transform: "rotateX(90deg)", filter: "brightness(0.75)" },
+            { transform: "rotateX(0)", filter: "brightness(1)", offset: 0.65 },
+            { transform: "rotateX(22deg)", offset: 0.82 },
+            { transform: "rotateX(0)", filter: "brightness(1)" },
+          ],
+          { duration: 300, delay: 180, fill: "backwards" },
+        );
+        flip.running = [fall, land];
+        land.onfinish = () => {
+          show(flip.bottom, text);
+          show(flip.leafTop, text);
+          fall.cancel();
+        };
+      }
+
+      function updateCountdown() {
+        // Counts down to the wedding, then up from it.
+        const sinceWedding = Date.now() - weddingTime;
+        const totalSeconds = Math.floor(Math.abs(sinceWedding) / 1000);
+        const parts = {
+          days: String(Math.floor(totalSeconds / 86400)).padStart(2, "0"),
+          hours: String(Math.floor(totalSeconds / 3600) % 24).padStart(2, "0"),
+          minutes: String(Math.floor(totalSeconds / 60) % 60).padStart(2, "0"),
+          seconds: String(totalSeconds % 60).padStart(2, "0"),
+        };
+        Object.entries(parts).forEach(([unit, text]) => setFlip(countdownValues[unit], text));
+        countdownValues.days.style.setProperty("--digits", parts.days.length);
+
+        // Only minute-level changes are announced; per-second updates would flood screen readers.
+        const duration = `${parts.days} ngày ${parts.hours} giờ ${parts.minutes} phút`;
+        const label = sinceWedding < 0 ? `Còn ${duration} đến ngày cưới` : `Đã ${duration} kể từ ngày cưới`;
+        countdownElement.setAttribute("aria-label", label);
+      }
+      // A negative delay starts the ride part-way, so the bike reaches an end of the track every 10 seconds of the countdown.
+      // The extra 20000 keeps the phase positive before the wedding, when the difference is negative.
+      bike.style.animationDelay = `${-((((Date.now() - weddingTime) % 20000) + 20000) % 20000)}ms`;
+      if (reduceMotion) bike.pauseAnimations();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const tearCalendar = document.getElementById("tear-calendar");
+      const DAY_MS = 86400000;
+      const weddingDay = Date.UTC(2026, 11, 20) / DAY_MS;
+      // Calendar days are counted in Vietnam time, whatever the guest's time zone is.
+      const today = Math.floor((Date.now() + 7 * 3600000) / DAY_MS);
+      const firstDay = clamp(today, weddingDay - 30, weddingDay);
+      const weekdays = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+
+      for (let day = firstDay; day <= weddingDay; day++) {
+        const date = new Date(day * DAY_MS);
+        const sheet = document.createElement("span");
+        sheet.className = day === weddingDay ? "tear-sheet is-wedding" : "tear-sheet";
+        sheet.style.zIndex = weddingDay - day;
+        sheet.innerHTML = `<span class="tear-month">Tháng ${date.getUTCMonth() + 1}</span>
+          <span class="tear-day">${date.getUTCDate()}</span>
+          <span class="tear-weekday">${weekdays[date.getUTCDay()]}</span>`;
+        tearCalendar.appendChild(sheet);
+      }
+
+      const dayPages = [...tearCalendar.children].slice(0, -1);
+      let tearTimers = [];
+
+      function tearOffSheets() {
+        tearTimers.forEach(clearTimeout);
+        tearTimers = dayPages.map((page, index) => {
+          page.getAnimations().forEach((animation) => animation.cancel());
+          return setTimeout(() => {
+            const side = index % 2 === 0 ? 1 : -1;
+            page.animate([
+              { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+              { transform: `translate(${side * 8}px, 6px) rotate(${side * 11}deg)`, opacity: 1, offset: 0.25 },
+              { transform: `translate(${side * (50 + Math.random() * 70)}px, ${110 + Math.random() * 60}px) rotate(${side * (45 + Math.random() * 60)}deg)`, opacity: 0 },
+            ], { duration: reduceMotion ? 1 : 750, easing: "cubic-bezier(.4, 0, .8, .6)", fill: "forwards" });
+          }, reduceMotion ? 0 : index * 140);
+        });
+      }
+      tearCalendar.addEventListener("click", tearOffSheets);
+
+      const dateHeart = document.querySelector(".date-heart");
+      const cupidBow = document.getElementById("cupid-bow");
+      const cupidString = document.getElementById("cupid-string");
+      const cupidArrow = document.getElementById("cupid-arrow");
+      const cupidSight = document.getElementById("cupid-sight");
+      const cupidScope = document.getElementById("cupid-scope");
+      const cupidSlide = document.getElementById("cupid-slide");
+      const cupidAim = document.getElementById("cupid-aim");
+      const cupidBowPosition = document.getElementById("cupid-bow-position");
+      let cupidFrame;
+
+      // Seconds on one timeline: the bow slides into its corner, is drawn, holds, releases, then the arrow stays in the heart.
+      function shootHeart() {
+        cancelAnimationFrame(cupidFrame);
+        dateHeart.classList.remove("is-hit");
+
+        // The bow stands just under the flowers in the screen's top-right corner, wherever the calendar is.
+        const screen = cardPanels.getBoundingClientRect();
+        const heart = dateHeart.getBoundingClientRect();
+        const dx = screen.right - 70 - (heart.left + heart.width / 2);
+        const dy = screen.top + screen.height * 0.2 - (heart.top + heart.height / 2);
+        // The bow and arrow are drawn 150px from the heart; this moves them out to the corner.
+        const bowDistance = Math.hypot(dx, dy);
+        const reach = bowDistance - 150;
+        // Spots the aim tries, relative to the 20th, before it settles on it.
+        const aimSpots = [[-60, -170], [75, -105], [-85, -45], [0, 0]];
+        cupidBowPosition.setAttribute("transform", `translate(${reach} 0)`);
+        let startTime = null;
+        // Phones and tablets hide this calendar, so there is no shot to hear.
+        if (!reduceMotion && dateHeart.offsetParent) playArrowSounds();
+
+        function frame(now) {
+          if (startTime === null) startTime = now;
+          const time = reduceMotion ? 5 : (now - startTime) / 1000;
+          // The bow comes in from beyond the right edge, so the eye has something to follow before the shot.
+          const away = 1 - easeInOut(clamp(time / 1.1, 0, 1));
+          cupidSlide.setAttribute("transform", `translate(${away * 220} ${away * 240})`);
+          const draw = easeInOut(clamp((time - 1.2) / 0.8, 0, 1));
+          const released = time >= 3.3;
+          const flight = clamp((time - 3.3) / 0.5, 0, 1);
+          const sinceHit = time - 3.8;
+
+          // Each move takes 0.35s and then rests for 0.2s on the spot, starting once the bow has arrived.
+          let [aimX, aimY] = aimSpots[0];
+          aimSpots.slice(1).forEach(([x, y], index) => {
+            const progress = easeInOut(clamp((time - 1.4 - index * 0.55) / 0.35, 0, 1));
+            aimX += (x - aimX) * progress;
+            aimY += (y - aimY) * progress;
+          });
+          const lockTime = 2.85;
+          const locked = time >= lockTime;
+          const scopeSize = locked ? 0.55 + 0.25 * (1 - clamp((time - lockTime) / 0.18, 0, 1)) : 0.8;
+          const scopeShown = clamp((time - 1.1) / 0.25, 0, 1);
+          cupidScope.setAttribute("transform", `translate(${aimX} ${aimY}) scale(${scopeSize})`);
+          cupidScope.setAttribute("stroke", locked ? "#c8202f" : "#7c474e");
+          cupidScope.setAttribute("opacity", Math.min(scopeShown, clamp(1 - sinceHit / 0.25, 0, 1)));
+
+          // The shot arcs: a curve from the bow to the scope, bowed upwards. The bow faces along the start of it.
+          const bend = Math.hypot(dx - aimX, dy - aimY) * 0.22;
+          const controlX = (dx + aimX) / 2;
+          const controlY = (dy + aimY) / 2 - bend;
+          const bowAngle = Math.atan2(dy - controlY, dx - controlX);
+          const degrees = (radians) => (radians * 180) / Math.PI;
+          cupidAim.setAttribute("transform", `translate(${dx} ${dy}) rotate(${degrees(bowAngle)}) translate(${-bowDistance} 0)`);
+          cupidSight.setAttribute("d", `M${dx} ${dy}Q${controlX} ${controlY} ${aimX} ${aimY}`);
+          cupidSight.setAttribute("opacity", released ? 0 : scopeShown * 0.75);
+
+          const nock = released ? 162 : 162 + draw * 28;
+          cupidString.setAttribute("d", `M162 -32 ${nock} 0 162 32`);
+          cupidBow.setAttribute("opacity", Math.min(clamp(time / 0.3, 0, 1), clamp((4.5 - time) / 0.4, 0, 1)));
+
+          // The nocked arrow rides on the string; in flight its tip follows the curve to the edge of the heart.
+          const pull = (released ? 190 : nock) - 196;
+          const startX = dx + Math.cos(bowAngle) * pull;
+          const startY = dy + Math.sin(bowAngle) * pull;
+          const endAngle = Math.atan2(controlY, controlX);
+          const endX = Math.cos(endAngle) * 9;
+          const endY = Math.sin(endAngle) * 9;
+          const along = (from, control, to) => (1 - flight) ** 2 * from + 2 * (1 - flight) * flight * control + flight ** 2 * to;
+          const slope = (from, control, to) => (1 - flight) * (control - from) + flight * (to - control);
+          // The arrow is drawn tip first, so it is turned to point back the way it came.
+          const heading = Math.atan2(-slope(startY, controlY, endY), -slope(startX, controlX, endX));
+          const wobble = sinceHit > 0 ? Math.sin(sinceHit * 38) * 9 * Math.exp(-sinceHit * 5) : 0;
+          cupidArrow.setAttribute(
+            "transform",
+            `translate(${along(startX, controlX, endX)} ${along(startY, controlY, endY)}) rotate(${degrees(heading) + wobble})`,
+          );
+          cupidArrow.setAttribute("opacity", clamp(time / 0.3, 0, 1));
+
+          if (sinceHit >= 0) {
+            dateHeart.classList.add("is-hit");
+            if (confettiHeld) {
+              confettiHeld = false;
+              if (!reduceMotion) fireConfetti();
+            }
+          }
+          if (time < 4.9) {
+            cupidFrame = requestAnimationFrame(frame);
+            return;
+          }
+          // The pen waits for the shot, so guests have one thing to watch at a time.
+          insideNameReady = true;
+          writeInsideNameIfVisible();
+        }
+        cupidFrame = requestAnimationFrame(frame);
+      }
+      dateHeart.addEventListener("click", shootHeart);
+
+      function setPanelBackground(slide, imagePath) {
+        slide.style.backgroundImage = `url("${imagePath}")`;
+      }
+
+      // Confetti would steal the eye from the arrow, so it is held back until the shot lands.
+      let confettiHeld = false;
+
+      function rotatePanelBackground() {
+        const nextImageIndex = (backgroundIndex + 1) % backgroundImages.length;
+        const nextSlideIndex = activeBackground === 0 ? 1 : 0;
+        const directionClass = nextImageIndex % 2 === 0 ? "from-left" : "from-right";
+        const nextImage = new Image();
+        nextImage.src = backgroundImages[nextImageIndex];
+        nextImage.onload = () => {
+          setPanelBackground(backgroundSlides[nextSlideIndex], backgroundImages[nextImageIndex]);
+          backgroundSlides[nextSlideIndex].classList.remove("from-left", "from-right");
+          backgroundSlides[nextSlideIndex].classList.add(directionClass);
+          void backgroundSlides[nextSlideIndex].offsetWidth;
+          // The old photo leaves by the opposite side, so the two push past each other.
+          backgroundSlides[activeBackground].classList.remove("is-active", "from-left", "from-right");
+          backgroundSlides[activeBackground].classList.add(directionClass === "from-left" ? "from-right" : "from-left");
+          backgroundSlides[nextSlideIndex].classList.add("is-active");
+          activeBackground = nextSlideIndex;
+          backgroundIndex = nextImageIndex;
+          // Timed to the moment the new photo lands.
+          if (opening.classList.contains("is-open") && !reduceMotion) {
+            setTimeout(() => {
+              if (!confettiHeld) fireConfetti();
+            }, 650);
+          }
+        };
+      }
+
+      setPanelBackground(backgroundSlides[0], backgroundImages[0]);
+      window.setInterval(rotatePanelBackground, 5000);
+
+      function burstHearts(count) {
+        const envelope = enterButton.querySelector(".opening-envelope");
+        const bounds = envelope.getBoundingClientRect();
+        const originX = bounds.left + bounds.width / 2;
+        const originY = bounds.top + bounds.height / 2;
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement("span"),
+            angle = Math.random() * Math.PI * 2,
+            distance = 90 + Math.random() * 310;
+          heart.className = "click-heart";
+          heart.style.setProperty("--heart-origin-x", `${originX}px`);
+          heart.style.setProperty("--heart-origin-y", `${originY}px`);
+          heart.style.setProperty(
+            "--heart-x",
+            `${Math.cos(angle) * distance}px`,
+          );
+          heart.style.setProperty(
+            "--heart-y",
+            `${Math.sin(angle) * distance}px`,
+          );
+          heart.style.setProperty(
+            "--heart-spin",
+            `${-120 + Math.random() * 240}deg`,
+          );
+          heart.style.setProperty(
+            "--heart-size",
+            `${7 + Math.random() * 14}px`,
+          );
+          heart.style.setProperty("--heart-delay", `${Math.random() * 180}ms`);
+          heart.style.setProperty(
+            "--heart-color",
+            colors[Math.floor(Math.random() * colors.length)],
+          );
+          opening.appendChild(heart);
+          heart.addEventListener("animationend", () => heart.remove(), {
+            once: true,
+          });
+        }
+      }
+      const confettiColors = ["#e8556a", "#f6a5ae", "#f2c14e", "#8fb8a8", "#9db4e0", "#ffffff"];
+
+      // One cannon in each bottom corner of the photo panel: pieces shoot up and inward, then flutter down.
+      function fireConfetti() {
+        const bounds = document.querySelector(".card-panel-left").getBoundingClientRect();
+        [1, -1].forEach((direction) => {
+          for (let i = 0; i < (isPhone ? 20 : 45); i++) {
+            const piece = document.createElement("span");
+            piece.className = "confetti";
+            piece.style.left = `${direction === 1 ? bounds.left : bounds.right}px`;
+            piece.style.top = `${bounds.top + bounds.height * 0.82}px`;
+            piece.style.width = `${5 + Math.random() * 6}px`;
+            piece.style.height = `${8 + Math.random() * 10}px`;
+            piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            invitationCard.appendChild(piece);
+
+            const reach = direction * bounds.width * (0.08 + Math.random() * 0.62);
+            const rise = -bounds.height * (0.25 + Math.random() * 0.5);
+            const spin = (Math.random() - 0.5) * 1440;
+            const flight = piece.animate([
+              { transform: "translate(0, 0) rotate3d(1, 1, 0, 0deg)", opacity: 1, easing: "cubic-bezier(.1, .8, .3, 1)" },
+              { transform: `translate(${reach}px, ${rise}px) rotate3d(1, 1, .4, ${spin}deg)`, opacity: 1, offset: 0.4, easing: "cubic-bezier(.45, 0, .8, .7)" },
+              { transform: `translate(${reach * 1.15}px, ${rise + bounds.height * 0.4}px) rotate3d(1, .4, 1, ${spin * 2}deg)`, opacity: 0 },
+            ], { duration: 2000 + Math.random() * 900, delay: Math.random() * 120, fill: "both" });
+            flight.onfinish = () => piece.remove();
+          }
+        });
+      }
+
+      function releasePetals(count = 1) {
+        if (reduceMotion) return;
+        for (let i = 0; i < count; i++) {
+          const petal = document.createElement("span");
+          petal.className = "falling-petal";
+          petal.style.setProperty("--petal-left", `${8 + Math.random() * 84}%`);
+          const petalSize = 7 + Math.random() * 8;
+          petal.style.setProperty("--petal-size", `${petalSize}px`);
+          petal.style.setProperty("--petal-height", `${petalSize * 1.38}px`);
+          petal.style.setProperty("--petal-color", petalColors[Math.floor(Math.random() * petalColors.length)]);
+          petal.style.setProperty("--petal-drift", `${-90 + Math.random() * 180}px`);
+          petal.style.setProperty("--petal-rotation", `${240 + Math.random() * 420}deg`);
+          petal.style.setProperty("--petal-duration", `${4.6 + Math.random() * 2.8}s`);
+          invitationCard.appendChild(petal);
+          petal.addEventListener("animationend", () => petal.remove(), { once: true });
+        }
+      }
+      function startPetalFall() {
+        releasePetals(8);
+        clearInterval(petalTimer);
+        petalTimer = setInterval(() => releasePetals(isPhone ? 1 : 3), 650);
+      }
+      function stopPetalFall() {
+        clearInterval(petalTimer);
+        invitationCard.querySelectorAll(".falling-petal").forEach((petal) => petal.remove());
+      }
+      function randomizeFloralMotion() {
+        floralClusters.forEach((cluster) => {
+          cluster.style.setProperty("--cluster-duration", `${5.8 + Math.random() * 3.4}s`);
+          cluster.style.setProperty("--cluster-delay", `${Math.random() * -4}s`);
+        });
+      }
+      randomizeFloralMotion();
+
+      let audioContext = null;
+
+      // Must first be called from a tap, before any await, or the browser keeps it silent.
+      function getAudioContext() {
+        if (!audioContext) {
+          // Without this, the iPhone silent switch mutes Web Audio.
+          if (navigator.audioSession) navigator.audioSession.type = "playback";
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        audioContext.resume();
+        return audioContext;
+      }
+
+      // Downloaded while the guest is still on the first screen, so the sounds are ready when the dove sets off.
+      const soundDownloads = {};
+      const decodedSounds = {};
+
+      function downloadSound(name) {
+        soundDownloads[name] ??= fetch(`assets/sounds/${name}.mp3`).then((response) => {
+          if (!response.ok) throw new Error(`Sound ${name} failed to load: ${response.status}`);
+          return response.arrayBuffer();
+        });
+        return soundDownloads[name];
+      }
+
+      // With seconds set, the sound repeats for that long while its volume moves from one level to the other.
+      async function playSound(name, { seconds, fromVolume = 1, toVolume = 1 } = {}) {
+        // Reduced motion skips the first tap, so there is nothing that may make a sound.
+        if (!audioContext) return;
+        const requestedAt = audioContext.currentTime;
+        decodedSounds[name] ??= downloadSound(name).then((data) => audioContext.decodeAudioData(data));
+        const buffer = await decodedSounds[name];
+
+        // Recordings often begin with a moment of silence, which would put the sound behind the picture.
+        const samples = buffer.getChannelData(0);
+        const peak = samples.reduce((highest, value) => Math.max(highest, Math.abs(value)), 0);
+        const onset = samples.findIndex((value) => Math.abs(value) > peak * 0.1) / buffer.sampleRate;
+
+        const now = audioContext.currentTime;
+        const source = audioContext.createBufferSource();
+        source.buffer = buffer;
+        const gain = audioContext.createGain();
+        gain.gain.setValueAtTime(fromVolume, now);
+        source.connect(gain).connect(audioContext.destination);
+        if (seconds === undefined) {
+          source.start(now, onset);
+          return;
+        }
+
+        const remaining = seconds - (now - requestedAt);
+        if (remaining <= 0) return;
+        source.loop = true;
+        source.loopStart = onset;
+        source.loopEnd = buffer.duration;
+        gain.gain.linearRampToValueAtTime(toVolume, now + remaining);
+        gain.gain.linearRampToValueAtTime(0, now + remaining + 0.25);
+        source.start(now, onset);
+        source.stop(now + remaining + 0.25);
+      }
+
+      // The opening sounds are short rustles and snaps, which filtered noise imitates well enough without files.
+      function playNoise(delay, duration, { type, from, to, q = 0.8, volume, attack = duration * 0.3 }) {
+        const length = Math.ceil(duration * audioContext.sampleRate);
+        const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+        const samples = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) samples[i] = Math.random() * 2 - 1;
+
+        const start = audioContext.currentTime + delay;
+        const source = audioContext.createBufferSource();
+        source.buffer = buffer;
+        const filter = audioContext.createBiquadFilter();
+        filter.type = type;
+        filter.Q.value = q;
+        filter.frequency.setValueAtTime(from, start);
+        filter.frequency.exponentialRampToValueAtTime(to, start + duration);
+        const gain = audioContext.createGain();
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + attack);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        source.connect(filter).connect(gain).connect(audioContext.destination);
+        source.start(start);
+      }
+
+      // Timed to the opening animation: the seal splits, the flap lifts, the letter slides out and rushes forward.
+      function playOpeningSounds() {
+        // Wax breaks as one hard snap followed by a few smaller splinters.
+        playNoise(0.45, 0.07, { type: "bandpass", from: 2600, to: 1400, q: 1.2, volume: 0.9, attack: 0.002 });
+        playNoise(0.45, 0.14, { type: "lowpass", from: 500, to: 150, volume: 0.7, attack: 0.004 });
+        [0.49, 0.54, 0.62].forEach((at, index) => {
+          playNoise(at, 0.035, { type: "highpass", from: 3500, to: 3500, volume: 0.35 / (index + 1), attack: 0.002 });
+        });
+        // Flap
+        playNoise(0.86, 0.3, { type: "bandpass", from: 1200, to: 3200, q: 0.9, volume: 0.45 });
+        // Letter sliding out, in two catches against the pocket.
+        playNoise(1.3, 0.4, { type: "bandpass", from: 2200, to: 4200, q: 1.1, volume: 0.5 });
+        playNoise(1.62, 0.34, { type: "bandpass", from: 3000, to: 5000, q: 1.1, volume: 0.36 });
+        // Whoosh as the letter fills the screen.
+        playNoise(2.05, 0.75, { type: "bandpass", from: 250, to: 2600, q: 1.4, volume: 0.8, attack: 0.55 });
+      }
+
+      // A gliding tone, for the bowstring, the sights and the bouquet's chime.
+      function playTone(delay, duration, from, to, volume, wave = "sine") {
+        const start = audioContext.currentTime + delay;
+        const tone = audioContext.createOscillator();
+        tone.type = wave;
+        tone.frequency.setValueAtTime(from, start);
+        tone.frequency.exponentialRampToValueAtTime(to, start + duration);
+        const gain = audioContext.createGain();
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        tone.connect(gain).connect(audioContext.destination);
+        tone.start(start);
+        tone.stop(start + duration);
+      }
+
+      // Follows the timeline in shootHeart.
+      function playArrowSounds() {
+        // The sights tick on each spot they try, then beep twice when they lock.
+        [1.4, 1.95, 2.5].forEach((at) => playTone(at, 0.07, 1500, 1500, 0.12, "triangle"));
+        [2.85, 2.98].forEach((at) => playTone(at, 0.09, 2100, 2100, 0.18, "triangle"));
+        // Bow drawn
+        playNoise(1.2, 0.8, { type: "bandpass", from: 300, to: 900, q: 6, volume: 0.35 });
+        // String released, arrow in flight, then the thud in the date.
+        playTone(3.3, 0.35, 220, 90, 0.4, "sawtooth");
+        playNoise(3.3, 0.5, { type: "bandpass", from: 2800, to: 700, q: 1.5, volume: 0.5, attack: 0.06 });
+        playTone(3.8, 0.2, 170, 55, 0.7);
+        playNoise(3.8, 0.07, { type: "lowpass", from: 2000, to: 600, volume: 0.4, attack: 0.003 });
+        [1319, 1760].forEach((pitch, index) => playTone(3.9 + index * 0.1, 0.5, pitch, pitch, 0.14));
+      }
+
+      // Follows the bouquet-fall keyframes: down for two seconds, a bounce, then a little chime as it settles.
+      function playBouquetSounds() {
+        playNoise(0, 2, { type: "bandpass", from: 1800, to: 500, q: 2, volume: 0.3, attack: 1.5 });
+        [[2, 0.6], [2.58, 0.3]].forEach(([at, volume]) => {
+          playTone(at, 0.18, 190, 80, volume);
+          playNoise(at, 0.22, { type: "bandpass", from: 3200, to: 2000, q: 0.8, volume: volume * 0.6, attack: 0.01 });
+        });
+        [784, 988, 1175, 1568].forEach((pitch, index) => playTone(2.7 + index * 0.09, 0.6, pitch, pitch, 0.13));
+      }
+
+      // The sound waits until the nib touches down.
+      function playPenWhileWriting(delay, seconds) {
+        setTimeout(() => playSound("pen", { seconds }), delay * 1000);
+      }
+
+      let musicStarted = false;
+      async function startMusic() {
+        if (musicStarted) return;
+        musicStarted = true;
+
+        const context = getAudioContext();
+
+        const response = await fetch("assets/audio.mp3");
+        if (!response.ok) throw new Error(`Background music failed to load: ${response.status}`);
+        const buffer = await context.decodeAudioData(await response.arrayBuffer());
+
+        // Blend the ending into the opening, then loop back to just after the blended part.
+        const fadeSeconds = 2;
+        const fadeLength = Math.floor(fadeSeconds * buffer.sampleRate);
+        const fadeStart = buffer.length - fadeLength;
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+          const samples = buffer.getChannelData(channel);
+          for (let i = 0; i < fadeLength; i++) {
+            const angle = (i / fadeLength) * (Math.PI / 2);
+            samples[fadeStart + i] = samples[fadeStart + i] * Math.cos(angle) + samples[i] * Math.sin(angle);
+          }
+        }
+
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopStart = fadeLength / buffer.sampleRate;
+        source.loopEnd = buffer.length / buffer.sampleRate;
+        const volume = context.createGain();
+        volume.gain.setValueAtTime(0.05, context.currentTime);
+        volume.gain.linearRampToValueAtTime(1, context.currentTime + 2.5);
+        source.connect(volume).connect(context.destination);
+        source.start();
+      }
+
+      enterButton.addEventListener("mouseenter", () => burstHearts(42));
+      function showCard() {
+        cardPanels.scrollLeft = 0;
+        opening.classList.add("is-open");
+        // Only the layout that shows the month calendar has a shot to wait for.
+        confettiHeld = Boolean(document.querySelector(".calendar-card").offsetParent);
+        setTimeout(() => {
+          if (opening.classList.contains("is-open") && !opening.classList.contains("is-closing")) {
+            opening.classList.add("show-carousel-nav");
+          }
+        }, 1100);
+        setTimeout(() => {
+          if (opening.classList.contains("is-open") && !opening.classList.contains("is-closing")) startPetalFall();
+        }, 1150);
+        // The inside name is written once the card has revealed; on mobile it waits until that page is swiped into view.
+        setTimeout(() => opening.classList.add("is-covered"), 1300);
+        // The paper dissolves as the card's own content fades in underneath it.
+        const paper = document.querySelector(".open-paper");
+        if (paper) {
+          const dissolve = paper.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 1200, fill: "forwards" });
+          dissolve.onfinish = () => paper.remove();
+        }
+        // Starts once the calendar has faded in.
+        setTimeout(() => {
+          tearOffSheets();
+          shootHeart();
+        }, 2300);
+        // Where the month calendar is hidden there is no shot to wait for.
+        setTimeout(() => {
+          if (document.querySelector(".calendar-card").offsetParent) return;
+          insideNameReady = true;
+          writeInsideNameIfVisible();
+        }, 1700);
+      }
+
+      enterButton.addEventListener("click", () => {
+        // The envelope cannot be opened while the dove still holds it.
+        if (opening.classList.contains("is-unsealing") || opening.classList.contains("is-delivering")) return;
+        // The dove may still be flying away.
+        deliveryAnimations.forEach((animation) => animation.cancel());
+        opening.classList.add("is-unsealing");
+        if (reduceMotion) {
+          // No first tap and no effects here, so this tap is the one that may start the music.
+          startMusic();
+          showCard();
+          return;
+        }
+        playOpeningSounds();
+
+        // A shake before the seal gives way.
+        const shake = [0, -7, 7, -9, 9, -5, 0].map((angle) => ({ rotate: `${angle}deg` }));
+        enterButton.animate(shake, { duration: 450 });
+
+        // The envelope comes forward to the middle of the screen.
+        const bounds = enterButton.getBoundingClientRect();
+        const shiftX = innerWidth / 2 - (bounds.left + bounds.width / 2);
+        const shiftY = innerHeight * 0.56 - (bounds.top + bounds.height / 2);
+        enterButton.animate([
+          { translate: "0 0", scale: "1" },
+          { translate: `${shiftX}px ${shiftY}px`, scale: "2.4" },
+        ], { duration: 750, delay: 500, easing: "cubic-bezier(.3, 1.3, .5, 1)", fill: "forwards" });
+
+        // The hearts spill out once the seal has split, so they do not hide the crack.
+        setTimeout(() => burstHearts(42), 650);
+
+        // Once the letter is out, a copy of it takes over and grows until it fills the screen.
+        setTimeout(() => {
+          const letter = enterButton.querySelector(".letter").getBoundingClientRect();
+          const paper = document.createElement("div");
+          paper.className = "open-paper";
+          paper.innerHTML = '<i></i><i></i><i></i><i></i><div class="open-skeleton"><b></b><b></b><b></b><b></b></div>';
+          opening.appendChild(paper);
+          const start = `translate(${letter.left}px, ${letter.top}px) scale(${letter.width / innerWidth}, ${letter.height / innerHeight})`;
+          const timing = { duration: 700, easing: "cubic-bezier(.7, 0, .3, 1)", fill: "both" };
+          paper.animate([{ transform: start }, { transform: "none" }], timing);
+          paper.querySelectorAll("i").forEach((line) => {
+            line.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], timing);
+          });
+          paper.querySelector(".open-skeleton").animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], timing);
+        }, 2050);
+
+        setTimeout(showCard, 2600);
+      });
+
+      // Handwriting: the name is drawn contour by contour as ink growing along each outline, while a pen follows the tip.
+      // Outlines come from assets/script-glyphs.js (Dancing Script, SIL Open Font License).
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const INK_WIDTH = 150;
+      const PEN_FLIGHT_SECONDS = 1.1;
+      const PEN_EXIT_SECONDS = 0.7;
+      let glyphDataPromise = null;
+      let handwritingCounter = 0;
+
+      // Loaded with a script tag rather than fetch(), because fetch is blocked when the page is opened straight from disk.
+      function loadGlyphData() {
+        if (!glyphDataPromise) {
+          glyphDataPromise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "assets/script-glyphs.js";
+            script.onload = () => resolve(window.SCRIPT_GLYPHS);
+            script.onerror = () => reject(new Error("Handwriting glyph data failed to load"));
+            document.head.appendChild(script);
+          });
+        }
+        return glyphDataPromise;
+      }
+
+      function createSvgElement(name, attributes) {
+        const element = document.createElementNS(SVG_NS, name);
+        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+        return element;
+      }
+
+      function buildHandwriting(text, glyphData) {
+        const id = handwritingCounter++;
+        const padding = 40;
+        const top = -glyphData.ascent;
+        const height = glyphData.ascent - glyphData.descent;
+        const svg = createSvgElement("svg", { class: "handwriting", "aria-hidden": "true" });
+        const defs = createSvgElement("defs", {});
+        svg.appendChild(defs);
+
+        const units = [];
+        let cursorX = padding;
+        [...text.normalize("NFC")].forEach((char, glyphIndex) => {
+          const glyph = glyphData.glyphs[char];
+          if (!glyph) throw new Error(`No handwriting glyph for "${char}"`);
+          if (glyph.d) {
+            const maskId = `ink-${id}-${glyphIndex}`;
+            const mask = createSvgElement("mask", { id: maskId, maskUnits: "userSpaceOnUse", x: -300, y: top - 200, width: glyph.w + 800, height: height + 400 });
+            const fillPath = createSvgElement("path", { d: glyph.d, fill: "currentColor", transform: `translate(${cursorX} 0)`, mask: `url(#${maskId})` });
+            const contours = glyph.d.split(/(?=M)/);
+            const glyphState = { fillPath, remaining: contours.length };
+            contours.forEach((contour) => {
+              const stroke = createSvgElement("path", { d: contour, fill: "none", stroke: "#fff", "stroke-width": INK_WIDTH, "stroke-linejoin": "round" });
+              mask.appendChild(stroke);
+              units.push({ path: stroke, glyph: glyphState, offsetX: cursorX, length: 0, start: 0, duration: 0, done: false });
+            });
+            defs.appendChild(mask);
+            svg.appendChild(fillPath);
+          }
+          cursorX += glyph.w;
+        });
+
+        const width = cursorX + padding;
+        svg.setAttribute("viewBox", `0 ${top} ${width} ${height}`);
+        svg.style.width = `${width / glyphData.unitsPerEm}em`;
+        return { svg, units, viewWidth: width, top };
+      }
+
+      function createPen() {
+        const glowId = `pen-glow-${handwritingCounter}`;
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = `<svg class="guest-pen" viewBox="0 0 72 72" aria-hidden="true">
+          <defs><radialGradient id="${glowId}"><stop offset="0" stop-color="#ffe7b8" stop-opacity="0.95"/><stop offset="1" stop-color="#ffe7b8" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="4" cy="68" r="9" fill="url(#${glowId})"/>
+          <g transform="translate(4 68) rotate(-45)">
+            <path d="M0 0 17 -5.5 17 5.5Z" fill="#f1d28f"/>
+            <path d="M0 0 17 0" stroke="#9a7430" stroke-width="1"/>
+            <rect x="17" y="-6" width="9" height="12" rx="2" fill="#c99d45"/>
+            <rect x="26" y="-7" width="42" height="14" rx="7" fill="#2a1f1d"/>
+            <rect x="28" y="-5" width="36" height="3" rx="1.5" fill="#fff" opacity="0.2"/>
+            <rect x="46" y="-7.4" width="3.4" height="14.8" fill="#e8c27a"/>
+          </g>
+        </svg>`;
+        const pen = wrapper.firstElementChild;
+        document.body.appendChild(pen);
+        return pen;
+      }
+
+      const easeInOut = (value) => (value < 0.5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2);
+
+      // Writes the lines in order with one pen, which flies in once from corner ("top-right" or "bottom-left")
+      // and glides from line to line. A line's pace below 1 writes it faster.
+      async function writeWithPen(lines, corner, onWritingScheduled) {
+        const glyphData = await loadGlyphData();
+        const units = [];
+        let clock = 0;
+
+        const finishUnit = (unit) => {
+          unit.done = true;
+          unit.path.style.strokeDashoffset = 0;
+          unit.glyph.remaining -= 1;
+          if (unit.glyph.remaining === 0) unit.glyph.fillPath.removeAttribute("mask");
+        };
+
+        lines.forEach(({ container, text, pace = 1 }) => {
+          let handwriting;
+          try {
+            handwriting = buildHandwriting(text, glyphData);
+          } catch (error) {
+            showPlainName(container, error);
+            return;
+          }
+          const { svg, units: lineUnits, viewWidth, top } = handwriting;
+          container.replaceChildren(svg);
+          container.setAttribute("role", "img");
+          container.setAttribute("aria-label", text);
+          container.classList.remove("is-pending");
+
+          const lineLength = lineUnits.reduce((sum, unit) => {
+            unit.length = Math.max(unit.path.getTotalLength(), 1);
+            unit.path.style.strokeDasharray = unit.length;
+            unit.path.style.strokeDashoffset = unit.length;
+            return sum + unit.length;
+          }, 0);
+          const writeSeconds = clamp(1.6 + 0.14 * [...text].length, 2.4, 6) * pace;
+          lineUnits.forEach((unit) => {
+            Object.assign(unit, { svg, viewWidth, top });
+            unit.start = clock;
+            unit.duration = Math.max(writeSeconds * (unit.length / lineLength), 0.05);
+            clock += unit.duration;
+            units.push(unit);
+          });
+          // A short beat while the pen moves to the next line.
+          clock += 0.15;
+        });
+
+        if (units.length === 0) return;
+        if (reduceMotion) {
+          units.forEach(finishUnit);
+          return;
+        }
+        const writeEnd = clock;
+        onWritingScheduled?.(PEN_FLIGHT_SECONDS, writeEnd);
+
+        const pen = createPen();
+        const flyFrom = corner === "top-right"
+          ? { x: innerWidth + 10, y: -10 }
+          : { x: -10, y: innerHeight + 10 };
+        const penTip = { ...flyFrom };
+        let startTime = null;
+        let lastTime = null;
+
+        await new Promise((resolve) => {
+          function frame(now) {
+            if (startTime === null) {
+              startTime = now;
+              lastTime = now;
+            }
+            const elapsed = (now - startTime) / 1000;
+            const delta = (now - lastTime) / 1000;
+            lastTime = now;
+            const writeTime = elapsed - PEN_FLIGHT_SECONDS;
+
+            // Convert a point on a glyph outline to screen coordinates, re-measured each frame because panels move.
+            const toScreen = (unit, point) => {
+              const rect = unit.svg.getBoundingClientRect();
+              const scale = rect.width / unit.viewWidth;
+              return {
+                x: rect.left + (unit.offsetX + point.x) * scale,
+                y: rect.top + (point.y - unit.top) * scale,
+              };
+            };
+
+            let target = penTip;
+            let wobble = 0;
+            if (writeTime < 0) {
+              const first = units[0];
+              const landing = toScreen(first, first.path.getPointAtLength(0));
+              const t = easeInOut(clamp(elapsed / PEN_FLIGHT_SECONDS, 0, 1));
+              // A swoop: mostly vertical first, then sliding sideways onto the first stroke.
+              const control = { x: flyFrom.x + (landing.x - flyFrom.x) * 0.25, y: flyFrom.y + (landing.y - flyFrom.y) * 0.8 };
+              penTip.x = (1 - t) * (1 - t) * flyFrom.x + 2 * (1 - t) * t * control.x + t * t * landing.x;
+              penTip.y = (1 - t) * (1 - t) * flyFrom.y + 2 * (1 - t) * t * control.y + t * t * landing.y;
+              target = null;
+            } else {
+              units.forEach((unit) => {
+                if (unit.done) return;
+                const progress = clamp((writeTime - unit.start) / unit.duration, 0, 1);
+                if (progress <= 0) return;
+                unit.path.style.strokeDashoffset = unit.length * (1 - progress);
+                if (progress >= 1) {
+                  finishUnit(unit);
+                } else {
+                  target = toScreen(unit, unit.path.getPointAtLength(unit.length * progress));
+                }
+              });
+              wobble = Math.sin(elapsed * 9) * 2.5;
+            }
+
+            // The pen trails the drawing point a little, so jumps between strokes glide instead of snapping.
+            if (target) {
+              const follow = 1 - Math.exp(-delta * 22);
+              penTip.x += (target.x - penTip.x) * follow;
+              penTip.y += (target.y - penTip.y) * follow;
+            }
+
+            let lift = 0;
+            let opacity = 1;
+            const exitTime = writeTime - writeEnd - 0.3;
+            if (exitTime > 0) {
+              lift = easeInOut(clamp(exitTime / PEN_EXIT_SECONDS, 0, 1));
+              opacity = 1 - lift;
+            }
+            pen.style.opacity = opacity;
+            pen.style.transform = `translate3d(${penTip.x + lift * 46}px, ${penTip.y - lift * 54}px, 0) rotate(${wobble}deg)`;
+
+            if (exitTime >= PEN_EXIT_SECONDS) {
+              units.forEach((unit) => { if (!unit.done) finishUnit(unit); });
+              pen.remove();
+              resolve();
+              return;
+            }
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      function showPlainName(element, error) {
+        console.error("Handwriting unavailable, showing the name as plain text:", error);
+        element.classList.remove("is-pending");
+      }
+
+      let insideNameReady = false;
+      let insideNameVisible = false;
+      let insideNameStarted = false;
+      const insideNameElement = document.getElementById("guest-inside");
+
+      const coupleWords = [...document.querySelectorAll(".couple-word")];
+
+      // The guest's name comes first, then the couple's names, in one pass of the pen.
+      function writeInsideNameIfVisible() {
+        if (insideNameStarted || !insideNameReady || !insideNameVisible) return;
+        insideNameStarted = true;
+        const lines = coupleWords.map((word) => ({ container: word, text: word.textContent, pace: 0.35 }));
+        if (guestName) lines.unshift({ container: insideNameElement, text: `Hẹn ${guestName}` });
+        // The vehicles wait for the pen to leave, so guests have one thing to watch at a time.
+        writeWithPen(lines, "bottom-left", playPenWhileWriting)
+          .catch((error) => lines.forEach((line) => showPlainName(line.container, error)))
+          .then(startRoutes);
+      }
+
+      new IntersectionObserver((entries) => {
+        insideNameVisible = entries[entries.length - 1].isIntersecting;
+        writeInsideNameIfVisible();
+      }, { root: cardPanels, threshold: 0.9 }).observe(document.querySelector(".event-couple"));
+
+      function greetGuest() {
+        if (!guestName || opening.classList.contains("is-open")) return Promise.resolve();
+        const outerName = document.getElementById("guest-outer-name");
+        // The cue words appear first, then the pen flies in and writes the name.
+        document.getElementById("guest-outer-lead").classList.add("is-visible");
+        return writeWithPen([{ container: outerName, text: guestName }], "top-right", playPenWhileWriting).catch((error) => showPlainName(outerName, error));
+      }
+
+      const dove = document.getElementById("dove");
+      let deliveryAnimations = [];
+
+      // The dove carries the envelope in from the top left and holds it while the name is written and sealed,
+      // then lets it drop into place and flies off.
+      function deliverEnvelope() {
+        if (reduceMotion) {
+          greetGuest();
+          return;
+        }
+        opening.classList.add("is-delivering");
+        const flightPath = [
+          { translate: "-65vw -45vh", opacity: 1 },
+          { translate: "-22vw -4vh", opacity: 1, offset: 0.55 },
+          { translate: "0 -46px", opacity: 1 },
+        ];
+        const flightTiming = { duration: 4000, easing: "cubic-bezier(.3, .5, .4, 1)", fill: "both" };
+        deliveryAnimations = [dove.animate(flightPath, flightTiming), enterButton.animate(flightPath, flightTiming)];
+        playSound("wings", { seconds: 3.9, fromVolume: 0.2, toVolume: 1 });
+
+        const dropEnvelope = () => {
+          const drop = enterButton.animate([
+            { translate: "0 -46px", scale: "1 1", easing: "cubic-bezier(.5, 0, 1, .6)" },
+            { translate: "0 10px", scale: "1.22 0.76", offset: 0.55 },
+            { translate: "0 -14px", scale: "0.92 1.1", offset: 0.76 },
+            { translate: "0 2px", scale: "1.06 0.95", offset: 0.9 },
+            { translate: "0 0", scale: "1 1" },
+          ], { duration: 650, fill: "both" });
+          // Thrown at the moment of impact, which is where the squash keyframe sits.
+          setTimeout(() => {
+            const bounds = enterButton.querySelector(".opening-envelope").getBoundingClientRect();
+            for (let i = 0; i < 16; i++) {
+              const isPetal = i % 2 === 0;
+              const side = i < 8 ? -1 : 1;
+              const size = isPetal ? 6 + Math.random() * 5 : 8 + Math.random() * 10;
+              const bit = document.createElement("span");
+              bit.className = "landing-bit";
+              bit.style.left = `${bounds.left + bounds.width / 2 + side * Math.random() * bounds.width / 2}px`;
+              bit.style.top = `${bounds.bottom - size / 2}px`;
+              bit.style.width = `${size}px`;
+              bit.style.height = `${isPetal ? size * 1.4 : size}px`;
+              bit.style.background = isPetal ? petalColors[i % petalColors.length] : "rgba(249, 235, 215, 0.55)";
+              opening.appendChild(bit);
+
+              const reach = side * (24 + Math.random() * 70);
+              const lift = isPetal ? 34 + Math.random() * 56 : 6 + Math.random() * 18;
+              const flight = bit.animate([
+                { translate: "0 0", rotate: "0deg", scale: "0.6", opacity: 1 },
+                { translate: `${reach * 0.7}px ${-lift}px`, opacity: 0.9, offset: 0.4 },
+                { translate: `${reach}px ${isPetal ? 26 : -lift}px`, rotate: `${side * 220}deg`, scale: isPetal ? "1" : "1.7", opacity: 0 },
+              ], { duration: isPetal ? 1100 : 650, easing: "cubic-bezier(.2, .6, .5, 1)" });
+              flight.onfinish = () => bit.remove();
+            }
+          }, 360);
+          const leave = dove.animate([
+            { translate: "0 -46px", opacity: 1 },
+            { translate: "65vw -48vh", opacity: 1 },
+          ], { duration: 2600, easing: "cubic-bezier(.5, 0, .7, .6)", fill: "forwards" });
+          deliveryAnimations.push(drop, leave);
+          playSound("wings", { seconds: 2.4, fromVolume: 1, toVolume: 0.1 });
+
+          drop.onfinish = () => opening.classList.remove("is-delivering");
+          leave.onfinish = () => deliveryAnimations.forEach((animation) => animation.cancel());
+        };
+
+        // The stamp comes in from the side, because the dove is right above the envelope.
+        const stampEnvelope = () => {
+          const stamper = enterButton.querySelector(".stamper");
+          // It hangs beside the seal for a moment, so the eye is already there when it strikes.
+          const press = stamper.animate([
+            { opacity: 0, translate: "90px -30px", rotate: "45deg", scale: "1.5" },
+            { opacity: 1, translate: "40px -20px", rotate: "30deg", scale: "1.25", offset: 0.4 },
+            { opacity: 1, translate: "48px -26px", rotate: "36deg", scale: "1.3", offset: 0.75, easing: "cubic-bezier(.6, 0, 1, .5)" },
+            { opacity: 1, translate: "0 0", rotate: "0deg", scale: "1" },
+          ], { duration: 950, fill: "forwards" });
+          deliveryAnimations.push(press);
+
+          press.onfinish = () => {
+            opening.classList.add("is-stamped");
+            playSound("stamp");
+            const thud = enterButton.animate([
+              { scale: "1 1" },
+              { scale: "1.16 0.84", offset: 0.3 },
+              { scale: "0.96 1.05", offset: 0.65 },
+              { scale: "1 1" },
+            ], { duration: 360 });
+            const lift = stamper.animate([
+              { opacity: 1, translate: "0 0", rotate: "0deg" },
+              { opacity: 1, translate: "0 0", rotate: "0deg", offset: 0.35 },
+              { opacity: 0, translate: "70px -40px", rotate: "35deg" },
+            ], { duration: 600, easing: "ease-in", fill: "forwards" });
+            deliveryAnimations.push(thud, lift);
+            lift.onfinish = dropEnvelope;
+          };
+        };
+
+        const writeThenStamp = () => {
+          const bob = [{ translate: "0 -46px" }, { translate: "0 -53px" }, { translate: "0 -46px" }];
+          const bobTiming = { duration: 1400, iterations: Infinity, easing: "ease-in-out" };
+          const bobbing = [dove.animate(bob, bobTiming), enterButton.animate(bob, bobTiming)];
+          deliveryAnimations.push(...bobbing);
+          greetGuest().then(() => {
+            bobbing.forEach((animation) => animation.cancel());
+            stampEnvelope();
+          });
+        };
+
+        // Without a guest name there is nothing to write on the envelope, so nothing to wait for.
+        let glyphsPending = Boolean(guestName);
+        if (glyphsPending) {
+          // A failed load also releases the dove; greetGuest then reports it and shows the name as plain text.
+          const stopWaiting = () => { glyphsPending = false; };
+          loadGlyphData().then(stopWaiting, stopWaiting);
+        }
+
+        // The dove circles one lap at a time, so it always stops at the same spot.
+        const circleUntilReady = () => {
+          if (!glyphsPending) {
+            writeThenStamp();
+            return;
+          }
+          const lapPath = [
+            { translate: "0 -46px" },
+            { translate: "42px -58px" },
+            { translate: "60px -86px" },
+            { translate: "42px -114px" },
+            { translate: "0 -126px" },
+            { translate: "-42px -114px" },
+            { translate: "-60px -86px" },
+            { translate: "-42px -58px" },
+            { translate: "0 -46px" },
+          ];
+          // The dove turns around for the half of the lap that heads back to the left.
+          const facing = [
+            { scale: "1 1" },
+            { scale: "1 1", offset: 0.24 },
+            { scale: "-1 1", offset: 0.26 },
+            { scale: "-1 1", offset: 0.74 },
+            { scale: "1 1", offset: 0.76 },
+            { scale: "1 1" },
+          ];
+          const lapTiming = { duration: 2200 };
+          const doveLap = dove.animate(lapPath, lapTiming);
+          deliveryAnimations.push(doveLap, dove.animate(facing, lapTiming), enterButton.animate(lapPath, lapTiming));
+          doveLap.onfinish = circleUntilReady;
+        };
+        deliveryAnimations[0].onfinish = circleUntilReady;
+      }
+      if (reduceMotion) {
+        deliverEnvelope();
+      } else {
+        const gate = document.getElementById("gate");
+        opening.classList.add("is-gated");
+        gate.hidden = false;
+        downloadSound("wings");
+        downloadSound("stamp");
+        downloadSound("pen");
+        gate.addEventListener("click", () => {
+          getAudioContext();
+          gate.hidden = true;
+          opening.classList.remove("is-gated");
+          deliverEnvelope();
+        }, { once: true });
+      }
+
+      const bouquet = document.getElementById("bouquet");
+      const CATCH_LINES = [
+        "Hoa chọn đúng người rồi đó,\nNiềm vui đang gõ cửa nha!",
+        "Tay nhanh hơn cả gió luôn,\nVỗ tay khen bạn một tràng!",
+        "Hoa vào tay, lộc vào nhà,\nCả năm cười tươi như hoa!",
+        "Gửi bạn một bó may mắn,\nNhớ mang về xài dần nha!",
+        "Hôm nay bạn là ngôi sao,\nCười lên một cái thật xinh!",
+      ];
+      let lastCatchLine = -1;
+
+      // returnBouquet flies the thrown copy home; there is none when motion is reduced.
+      function showCatch(returnBouquet) {
+        // Skipping the previous line keeps a second try from looking broken.
+        let lineIndex = Math.floor(Math.random() * (CATCH_LINES.length - 1));
+        if (lineIndex >= lastCatchLine && lastCatchLine >= 0) lineIndex += 1;
+        lastCatchLine = lineIndex;
+
+        const card = document.createElement("div");
+        card.className = "catch-card";
+        card.setAttribute("role", "status");
+        const title = document.createElement("strong");
+        title.textContent = `${guestName || "Bạn"} bắt được hoa rồi!`;
+        card.append(title, CATCH_LINES[lineIndex]);
+        invitationCard.appendChild(card);
+        card.animate([{ scale: "0.5", opacity: 0 }, { scale: "1.06", opacity: 1, offset: 0.7 }, { scale: "1", opacity: 1 }], { duration: 380 });
+
+        const close = () => {
+          clearTimeout(autoClose);
+          card.style.pointerEvents = "none";
+          if (!returnBouquet) {
+            card.remove();
+            bouquet.classList.remove("is-thrown");
+            return;
+          }
+          const fade = card.animate([{ scale: "1", opacity: 1 }, { scale: "0.6", opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" });
+          fade.onfinish = () => card.remove();
+          returnBouquet();
+        };
+        const autoClose = setTimeout(close, 4500);
+        card.addEventListener("click", close);
+      }
+
+      function tossBouquet() {
+        if (bouquet.classList.contains("is-thrown")) return;
+        const art = bouquet.querySelector("svg");
+        const from = art.getBoundingClientRect();
+        const frame = invitationCard.getBoundingClientRect();
+        bouquet.classList.add("is-thrown");
+        if (reduceMotion) {
+          showCatch(null);
+          return;
+        }
+
+        const flying = art.cloneNode(true);
+        flying.setAttribute("class", "bouquet-flight");
+        flying.style.left = `${from.left - frame.left}px`;
+        flying.style.top = `${from.top - frame.top}px`;
+        flying.style.animation = "none";
+        invitationCard.appendChild(flying);
+
+        // Up past the top of the screen, then back down to sit on top of the message.
+        const toCentreX = frame.width / 2 - (from.left - frame.left + from.width / 2);
+        const toCardTop = frame.height / 2 - 122 - (from.top - frame.top + from.height / 2);
+        const flight = flying.animate([
+          { translate: "0 0", rotate: "0deg", scale: "1", easing: "cubic-bezier(.2, .7, .6, 1)" },
+          { translate: `${toCentreX * 0.5}px ${-(from.top - frame.top) - 40}px`, rotate: "540deg", scale: "1.5", offset: 0.5, easing: "cubic-bezier(.5, 0, .9, .6)" },
+          { translate: `${toCentreX}px ${toCardTop}px`, rotate: "1080deg", scale: "1.35" },
+        ], { duration: 1300, fill: "forwards" });
+        const returnBouquet = () => {
+          // Back along a gentle arc with one turn, slowing down as it settles into place.
+          const back = flying.animate([
+            { translate: `${toCentreX}px ${toCardTop}px`, rotate: "0deg", scale: "1.35" },
+            { translate: `${toCentreX * 0.4}px ${toCardTop * 0.55 - 70}px`, rotate: "-200deg", scale: "1.2", offset: 0.4 },
+            { translate: "0 -18px", rotate: "-360deg", scale: "1", offset: 0.85 },
+            { translate: "0 0", rotate: "-360deg", scale: "1" },
+          ], { duration: 900, easing: "cubic-bezier(.4, 0, .4, 1)", fill: "forwards" });
+          back.onfinish = () => {
+            flying.remove();
+            bouquet.classList.remove("is-thrown");
+          };
+        };
+        flight.onfinish = () => {
+          showCatch(returnBouquet);
+          releasePetals(14);
+        };
+      }
+
+      // A tap does the same as a swipe, for mouse and keyboard users.
+      let bouquetPressY = null;
+      bouquet.addEventListener("pointerdown", (event) => {
+        bouquetPressY = event.clientY;
+        bouquet.setPointerCapture(event.pointerId);
+      });
+      bouquet.addEventListener("pointerup", (event) => {
+        if (bouquetPressY !== null && event.clientY - bouquetPressY < -20) tossBouquet();
+        bouquetPressY = null;
+      });
+      bouquet.addEventListener("click", tossBouquet);
+
+      const routePanel = document.querySelector(".card-panel-right");
+      const routeLines = [...document.querySelectorAll(".route-line")];
+      const routeVehicles = [...document.querySelectorAll(".route-vehicle")];
+      const mapLink = document.querySelector(".event-map-link");
+      const ROUTE_SECONDS = 6;
+      const ROUTE_PAUSE_SECONDS = 1.2;
+
+      // Catmull-Rom through the waypoints, written as cubic curves, so every bend is smooth.
+      function curveThrough(points) {
+        const curves = points.slice(0, -1).map((from, index) => {
+          const to = points[index + 1];
+          const before = points[index - 1] || from;
+          const after = points[index + 2] || to;
+          const first = [from[0] + (to[0] - before[0]) / 6, from[1] + (to[1] - before[1]) / 6];
+          const second = [to[0] - (after[0] - from[0]) / 6, to[1] - (after[1] - from[1]) / 6];
+          return `C${first} ${second} ${to}`;
+        });
+        return `M${points[0]} ${curves.join(" ")}`;
+      }
+
+      // Offsets ignore CSS transforms, so the routes aim at where the map settles, not where it is mid-animation.
+      function layoutRoutes() {
+        const width = routePanel.clientWidth;
+        const height = routePanel.clientHeight;
+        const left = mapLink.offsetParent.offsetLeft + mapLink.offsetLeft;
+        const top = mapLink.offsetParent.offsetTop + mapLink.offsetTop;
+        const right = left + mapLink.offsetWidth;
+        const middle = top + mapLink.offsetHeight / 2;
+        const gapRight = width - right;
+
+        const plane = [[18, height * 0.13], [width * 0.24, height * 0.2], [width * 0.05, height * 0.33], [width * 0.17, height * 0.46], [width * 0.04, height * 0.56], [left + 26, top + 18]];
+        const car = [[14, height * 0.77], [left * 0.28, middle + height * 0.01], [left * 0.5, middle + height * 0.09], [left * 0.78, middle + height * 0.02], [left + 8, middle + 28]];
+        const motorbike = [[width - 18, height * 0.14], [width * 0.77, height * 0.22], [width * 0.95, height * 0.35], [width * 0.83, height * 0.47], [right + gapRight * 0.65, middle - height * 0.03], [right + 6, middle + 22]];
+        [plane, car, motorbike].forEach((points, index) => routeLines[index].setAttribute("d", curveThrough(points)));
+      }
+
+      let routeStartTime = null;
+
+      // A page swiped out of view would still cost frames on a phone.
+      const rightPanel = document.querySelector(".card-panel-right");
+      const panelVisibility = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
+      }, { root: cardPanels, threshold: 0.1 });
+      panelVisibility.observe(document.querySelector(".card-panel-left"));
+      panelVisibility.observe(rightPanel);
+
+      function startRoutes() {
+        document.getElementById("routes").classList.add("is-running");
+        requestAnimationFrame(moveVehicles);
+        if (reduceMotion) return;
+        // The bouquet starts to fall now; the music comes in once it has landed.
+        playBouquetSounds();
+        setTimeout(startMusic, 3200);
+      }
+
+      function moveVehicles(now) {
+        if (rightPanel.classList.contains("is-offscreen")) {
+          requestAnimationFrame(moveVehicles);
+          return;
+        }
+        if (routeStartTime === null) routeStartTime = now;
+        routeVehicles.forEach((vehicle, index) => {
+          const line = routeLines[index];
+          const length = line.getTotalLength();
+          const cycle = ROUTE_SECONDS + ROUTE_PAUSE_SECONDS;
+          // The three set off a third of a cycle apart so they do not arrive together.
+          const sinceSetOff = (now - routeStartTime) / 1000 - (index * cycle) / 3;
+          // Not yet set off: time 0 keeps the vehicle invisible at the start of its route.
+          const time = sinceSetOff < 0 ? 0 : sinceSetOff % cycle;
+          const progress = reduceMotion ? 0.5 : Math.min(time / ROUTE_SECONDS, 1);
+          const point = line.getPointAtLength(length * progress);
+          const ahead = line.getPointAtLength(Math.min(length * progress + 4, length));
+          const behind = line.getPointAtLength(Math.max(length * progress - 4, 0));
+          const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
+
+          let turn;
+          if (index === 0) {
+            // The plane follows the route freely and shrinks as it comes down to land.
+            turn = `rotate(${angle}) scale(${1.15 - progress * 0.55})`;
+          } else {
+            // Road vehicles stay upright: they mirror when heading left and only tilt a little.
+            const facing = ahead.x >= behind.x ? 1 : -1;
+            const slope = facing === 1 ? angle : angle > 0 ? 180 - angle : -180 - angle;
+            turn = `scale(${facing} 1) rotate(${clamp(slope, -28, 28)})`;
+          }
+          vehicle.setAttribute("transform", `translate(${point.x} ${point.y}) ${turn}`);
+          vehicle.style.opacity = reduceMotion ? 1 : clamp(Math.min(time / 0.4, (ROUTE_SECONDS + 0.5 - time) / 0.5), 0, 1);
+        });
+        if (!reduceMotion) requestAnimationFrame(moveVehicles);
+      }
+
+      const routeObserver = new ResizeObserver(layoutRoutes);
+      routeObserver.observe(routePanel);
+      routeObserver.observe(mapLink.offsetParent);
+      layoutRoutes();
+
+      const carouselButtons = [...document.querySelectorAll(".carousel-button")];
+      function updateCarouselButtons() {
+        const activePage = Math.round(cardPanels.scrollLeft / cardPanels.clientWidth);
+        carouselButtons.forEach((button) => {
+          button.disabled = button.dataset.direction === "previous" ? activePage === 0 : activePage === 1;
+        });
+      }
+      function showCardPanel(page) {
+        cardPanels.scrollTo({ left: cardPanels.clientWidth * page, behavior: "smooth" });
+      }
+      carouselButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const currentPage = Math.round(cardPanels.scrollLeft / cardPanels.clientWidth);
+          showCardPanel(button.dataset.direction === "next" ? Math.min(currentPage + 1, 1) : Math.max(currentPage - 1, 0));
+        });
+      });
+      cardPanels.addEventListener("scroll", () => {
+        updateCarouselButtons();
+      }, { passive: true });
+      updateCarouselButtons();
+      setInterval(() => {
+        if (!opening.classList.contains("is-open") && !opening.classList.contains("is-delivering")) burstHearts(21);
+      }, 2000);
+      const canvas = document.getElementById("dust"),
+        ctx = canvas.getContext("2d");
+      let dots = [];
+      function sizeCanvas() {
+        canvas.width = innerWidth * devicePixelRatio;
+        canvas.height = innerHeight * devicePixelRatio;
+        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        dots = Array.from(
+          { length: Math.min(72, Math.floor(innerWidth / 18)) },
+          () => ({
+            x: Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            r: Math.random() * 1.7 + 0.3,
+            v: Math.random() * 0.28 + 0.08,
+            a: Math.random() * 0.48 + 0.12,
+          }),
+        );
+      }
+      function drawDust() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        dots.forEach((dot) => {
+          dot.y -= dot.v;
+          dot.x += Math.sin(dot.y * 0.012) * 0.11;
+          if (dot.y < 0) dot.y = innerHeight;
+          if (dot.x < 0) dot.x = innerWidth;
+          if (dot.x > innerWidth) dot.x = 0;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,235,202,${dot.a})`;
+          ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        if (!opening.classList.contains("is-covered")) requestAnimationFrame(drawDust);
+      }
+      sizeCanvas();
+      drawDust();
+      addEventListener("resize", sizeCanvas);
+    </script>
+  </body>
+</html>
